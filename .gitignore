@@ -1,0 +1,8 @@
+﻿# 本地部署缓存与大文件，不进仓库
+_site/
+_tools/
+部署用/
+*.log
+.DS_Store
+Thumbs.db
+node_modules/

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>公交 · 地铁广告投放管理系统 V2</title>
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- 侧边导航：所有页面共用，保证操作路径一致 -->
+    <aside class="side">
+      <div class="brand">
+        <div class="logo">
+          <div class="mark">🚌</div>
+          <div>
+            <h1>广告投放管理</h1>
+            <p>湖州 · 公交 / 轨道</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="group">运营</div>
+        <a href="#/dashboard" data-route="dashboard"><span class="ico">▦</span>数据概览</a>
+        <a href="#/plan" data-route="plan"><span class="ico">◇</span>智能方案</a>
+        <a href="#/map" data-route="map"><span class="ico">◉</span>广告位地图</a>
+        <a href="#/schedule" data-route="schedule"><span class="ico">◷</span>智能排期</a>
+        <a href="#/calendar" data-route="calendar"><span class="ico">▤</span>排期日历</a>
+        <div class="group">监控与管理</div>
+        <a href="#/monitor" data-route="monitor"><span class="ico">◎</span>投放监控<span class="num" id="nav-alert-count" hidden>0</span></a>
+        <a href="#/orders" data-route="orders"><span class="ico">☰</span>投放单管理</a>
+        <div class="group">设置</div>
+        <a href="#/custom" data-route="custom"><span class="ico">✎</span>自定义</a>
+      </nav>
+
+      <div class="side-foot">
+        <b><span class="dot"></span>数据服务正常</b>
+        <div id="side-mode">本地演示数据</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div class="crumb" id="crumb"><b>数据概览</b></div>
+        <div class="top-right">
+          <span class="clock" id="clock"></span>
+          <button class="btn sm" id="btn-reset" title="恢复演示数据">重置数据</button>
+          <button class="btn sm primary" id="btn-new-order">＋ 新建投放</button>
+        </div>
+      </header>
+
+      <div class="view" id="view"></div>
+    </div>
+  </div>
+
+  <!-- 手机 / 窄窗口下的横向导航：侧边栏隐藏时仍然能切页面 -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="#/dashboard" data-route="dashboard">概览</a>
+    <a href="#/plan" data-route="plan">智能方案</a>
+    <a href="#/map" data-route="map">广告位地图</a>
+    <a href="#/schedule" data-route="schedule">智能排期</a>
+    <a href="#/calendar" data-route="calendar">排期日历</a>
+    <a href="#/monitor" data-route="monitor">投放监控</a>
+    <a href="#/orders" data-route="orders">投放单</a>
+    <a href="#/custom" data-route="custom">自定义</a>
+  </nav>
+
+  <div id="toast-root"></div>
+  <div id="modal-root"></div>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/schedule.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/calendar.js"></script>
+  <script src="assets/js/monitor.js"></script>
+  <script src="assets/js/plan.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/custom.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

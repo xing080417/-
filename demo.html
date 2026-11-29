@@ -1,0 +1,3740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>公交 · 地铁广告投放管理系统 V2</title>
+  <style>
+/* ==== app.css ==== */
+/* ============================================================
+ *  app.css —— 统一设计系统
+ *  配色 / 布局 / 卡片 / 表格 / 表单 / 徽章 / 甘特条 / 日历 / 地图
+ * ============================================================ */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e6eaf2;
+  --primary: #2563eb;
+  --primary-2: #1d4ed8;
+  --primary-soft: #eaf1ff;
+  --ok: #0f9d58;
+  --ok-soft: #e7f7ef;
+  --warn: #d97706;
+  --warn-soft: #fff4e5;
+  --danger: #dc2626;
+  --danger-soft: #fdecec;
+  --info: #0891b2;
+  --info-soft: #e6f7fb;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 10px 28px -14px rgba(15, 23, 42, .18);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+input, select, textarea { font-family: inherit; font-size: 13px; color: var(--ink); }
+
+/* ---------------- 布局 ---------------- */
+.layout { display: flex; min-height: 100vh; }
+
+.side {
+  width: 222px;
+  flex: 0 0 222px;
+  background: linear-gradient(180deg, #0b1220 0%, #101a2e 100%);
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand { padding: 20px 18px 16px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.brand .logo { display: flex; align-items: center; gap: 9px; }
+.brand .mark {
+  width: 30px; height: 30px; border-radius: 9px;
+  background: linear-gradient(135deg, #3b82f6, #22d3ee);
+  display: grid; place-items: center; font-size: 15px;
+}
+.brand h1 { font-size: 15px; margin: 0; color: #fff; letter-spacing: .3px; }
+.brand p { margin: 6px 0 0; font-size: 11px; color: #7c8aa5; letter-spacing: .5px; }
+
+.nav { padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.nav .group { font-size: 10px; color: #5b6b86; padding: 12px 10px 6px; letter-spacing: 1px; }
+.nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px; border-radius: 9px; font-size: 13px; color: #b6c2d6;
+  transition: background .15s, color .15s;
+}
+.nav a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.nav a.on { background: rgba(59, 130, 246, .18); color: #fff; box-shadow: inset 2px 0 0 #3b82f6; }
+.nav a .ico { width: 16px; text-align: center; opacity: .9; }
+.nav a .num {
+  margin-left: auto; font-size: 10px; background: #dc2626; color: #fff;
+  border-radius: 8px; padding: 1px 6px;
+}
+
+.side-foot { padding: 12px 14px 16px; font-size: 11px; color: #6b7a94; border-top: 1px solid rgba(255, 255, 255, .07); }
+.side-foot b { color: #cbd5e1; font-weight: 600; display: block; margin-bottom: 3px; }
+.side-foot .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; margin-right: 5px; }
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.top {
+  height: 58px; flex: 0 0 58px;
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 22px;
+  position: sticky; top: 0; z-index: 20;
+}
+.crumb { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.crumb b { color: var(--ink); font-weight: 600; }
+.crumb .sep { color: #cbd5e1; }
+.top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.clock { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.view { padding: 20px 22px 40px; flex: 1; min-width: 0; }
+
+/* ---------------- 通用 ---------------- */
+.page-hd { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+.page-hd h2 { margin: 0; font-size: 20px; letter-spacing: .2px; }
+.page-hd p { margin: 0; color: var(--muted); font-size: 12.5px; }
+.page-hd .sp { margin-left: auto; display: flex; gap: 8px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card-hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px; border-bottom: 1px solid var(--line);
+}
+.card-hd h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.card-hd .hint { font-size: 11.5px; color: var(--muted); }
+.card-hd .sp { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.card-bd { padding: 16px; }
+.card-bd.tight { padding: 10px 16px; }
+
+.grid { display: grid; gap: 14px; }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g-2-1 { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.g-1-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+
+/* KPI */
+.kpi { padding: 15px 16px; }
+.kpi .k-top { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.kpi .k-ico { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: 11px; background: var(--primary-soft); color: var(--primary); }
+.kpi .k-val { font-size: 26px; font-weight: 650; margin: 8px 0 2px; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.kpi .k-val small { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 3px; }
+.kpi .k-sub { font-size: 11.5px; color: var(--muted); }
+.kpi .k-sub .up { color: var(--ok); }
+.kpi .k-sub .down { color: var(--danger); }
+
+/* 按钮 */
+.btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  padding: 7px 13px; border-radius: 9px; font-size: 12.5px;
+  display: inline-flex; align-items: center; gap: 6px; transition: .15s;
+}
+.btn:hover { border-color: #cfd8e6; background: #f8fafc; }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-2); border-color: var(--primary-2); }
+.btn.ghost { background: transparent; }
+.btn.sm { padding: 4px 9px; font-size: 12px; border-radius: 8px; }
+.btn.danger { color: var(--danger); border-color: #f3c9c9; background: #fff; }
+.btn.danger:hover { background: var(--danger-soft); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 徽章 */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px; border-radius: 20px; font-size: 11.5px; line-height: 1.7;
+  background: #eef2f8; color: var(--ink-2); white-space: nowrap;
+}
+.badge .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.danger { background: var(--danger-soft); color: var(--danger); }
+.badge.info { background: var(--info-soft); color: var(--info); }
+.badge.primary { background: var(--primary-soft); color: var(--primary); }
+.badge.gray { background: #f1f5f9; color: var(--muted); }
+
+/* 表格 */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tbl th {
+  text-align: left; font-weight: 500; color: var(--muted); font-size: 11.5px;
+  padding: 9px 12px; border-bottom: 1px solid var(--line); background: #fafbfe; white-space: nowrap;
+}
+.tbl td { padding: 11px 12px; border-bottom: 1px solid #f1f4f9; vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: #fbfcfe; }
+.tbl .num { font-variant-numeric: tabular-nums; }
+.tbl .sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.tbl .ops { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* 表单 */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12px; color: var(--muted); }
+.field input, .field select, .field textarea {
+  border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #fff;
+  outline: none; transition: .15s; width: 100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #93b4f7; box-shadow: 0 0 0 3px rgba(37, 99, 235, .1); }
+.field .hint { font-size: 11px; color: var(--muted); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.seg { display: inline-flex; background: #eef2f8; border-radius: 9px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 5px 11px; border-radius: 7px; font-size: 12px; color: var(--ink-2); }
+.seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .12); color: var(--primary); font-weight: 600; }
+
+/* 提示条 */
+.note { display: flex; gap: 9px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.65; }
+.note.info { background: var(--info-soft); color: #0e6f84; }
+.note.warn { background: var(--warn-soft); color: #92500a; }
+.note.danger { background: var(--danger-soft); color: #9b1c1c; }
+.note.ok { background: var(--ok-soft); color: #0b6b3d; }
+.note .ico { font-weight: 700; }
+
+/* 甘特 / 时间轴 */
+.gantt { position: relative; height: 34px; border-radius: 9px; background: #f3f6fc; overflow: hidden; border: 1px solid var(--line); }
+.gantt .seg-busy {
+  position: absolute; top: 0; bottom: 0;
+  background: repeating-linear-gradient(45deg, #fca5a5, #fca5a5 6px, #fda4af 6px, #fda4af 12px);
+  border-right: 1px solid #f87171;
+}
+.gantt .seg-free { position: absolute; top: 0; bottom: 0; background: #d1fae5; }
+.gantt .seg-mine { position: absolute; top: 0; bottom: 0; background: rgba(37, 99, 235, .45); border: 1px solid #2563eb; }
+.gantt-axis { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 5px; }
+.legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+/* 地图 */
+.map-wrap { position: relative; border-radius: 12px; overflow: hidden; background: #f8fbff; border: 1px solid var(--line); }
+.map-svg { display: block; width: 100%; height: auto; }
+.map-legend {
+  position: absolute; left: 12px; bottom: 12px; background: rgba(255, 255, 255, .92);
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; font-size: 11px; color: var(--muted);
+  display: flex; flex-direction: column; gap: 5px; backdrop-filter: blur(4px);
+  pointer-events: none;              /* 关键：图例不能挡住下面站点的点击 */
+  z-index: 2;
+}
+.map-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.map-tip {
+  position: absolute; pointer-events: none; background: #0f172a; color: #fff; font-size: 11.5px;
+  padding: 6px 9px; border-radius: 7px; transform: translate(-50%, -140%); white-space: nowrap; opacity: 0; transition: opacity .12s;
+}
+.map-tip.on { opacity: 1; }
+.st-group { transition: filter .15s; }
+.st-group:hover { filter: drop-shadow(0 0 7px rgba(37, 99, 235, .55)); }
+
+/* 日历 */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal .wd { text-align: center; font-size: 11.5px; color: var(--muted); padding: 4px 0; }
+.cal .day {
+  min-height: 78px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 7px;
+  background: #fff; position: relative; transition: .12s; cursor: pointer;
+}
+.cal .day:hover { border-color: #b9c9ea; box-shadow: 0 4px 14px -8px rgba(37, 99, 235, .5); }
+.cal .day.out { background: #fbfcfe; opacity: .45; cursor: default; }
+.cal .day .d { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.cal .day.today .d { color: #fff; background: var(--primary); border-radius: 6px; padding: 0 5px; display: inline-block; }
+.cal .day .tag { margin-top: 6px; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+.cal .day.busy { background: #fff5f5; border-color: #f7d4d4; }
+.cal .day.busy .tag { color: #b42318; }
+.cal .day.release { background: #f0fdf4; border-color: #bbf7d0; }
+.cal .day.release .tag { color: #15803d; }
+.cal .day .mark { position: absolute; right: 7px; top: 7px; font-size: 9px; padding: 1px 5px; border-radius: 5px; }
+
+/* 监视 */
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 6px; animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); } 70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+.log-list { max-height: 260px; overflow: auto; font-size: 12px; }
+.log-list .li { display: flex; gap: 9px; padding: 7px 0; border-bottom: 1px dashed #eef2f8; }
+.log-list .li:last-child { border-bottom: 0; }
+.log-list .tm { color: #94a3b8; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+.log-list .tx { color: var(--ink-2); line-height: 1.55; }
+.log-list .lv { flex: 0 0 auto; font-size: 10px; padding: 1px 6px; border-radius: 5px; height: 18px; }
+.lv.info { background: var(--info-soft); color: var(--info); }
+.lv.warn { background: var(--warn-soft); color: var(--warn); }
+.lv.error { background: var(--danger-soft); color: var(--danger); }
+
+/* 列表行 */
+.li-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f4f9; }
+.li-row:last-child { border-bottom: 0; }
+.li-row .t { font-size: 12.5px; font-weight: 500; }
+.li-row .d { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.li-row .right { margin-left: auto; text-align: right; }
+
+.empty { text-align: center; color: var(--muted); padding: 34px 10px; font-size: 12.5px; }
+.empty .big { font-size: 26px; display: block; margin-bottom: 8px; opacity: .5; }
+
+/* 弹窗 */
+.mask { position: fixed; inset: 0; background: rgba(15, 23, 42, .42); display: flex; align-items: center; justify-content: center; z-index: 90; padding: 20px; }
+.modal { background: #fff; border-radius: 16px; width: 620px; max-width: 100%; max-height: 88vh; overflow: auto; box-shadow: 0 30px 70px -20px rgba(15, 23, 42, .5); }
+.modal .m-hd { display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.modal .m-hd h3 { margin: 0; font-size: 15px; }
+.modal .m-hd .x { margin-left: auto; border: 0; background: #f1f5f9; border-radius: 8px; width: 28px; height: 28px; color: var(--muted); }
+.modal .m-bd { padding: 18px 20px; display: flex; flex-direction: column; gap: 13px; }
+.modal .m-ft { padding: 13px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; justify-content: flex-end; background: #fbfcfe; border-radius: 0 0 16px 16px; }
+
+/* Toast */
+#toast-root { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 99; }
+.toast {
+  background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 12.5px;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .6); animation: slideIn .22s ease;
+  display: flex; gap: 8px; align-items: center; max-width: 380px;
+}
+.toast.ok { background: #065f46; }
+.toast.warn { background: #92400e; }
+.toast.err { background: #991b1b; }
+@keyframes slideIn { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* 步骤条 */
+.steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.steps .st { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+.steps .st .n { width: 20px; height: 20px; border-radius: 50%; background: #eef2f8; display: grid; place-items: center; font-size: 11px; }
+.steps .st.on { color: var(--primary); font-weight: 600; }
+.steps .st.on .n { background: var(--primary); color: #fff; }
+.steps .st.done .n { background: var(--ok-soft); color: var(--ok); }
+.steps .line { display: inline-block; width: 22px; height: 1px; background: #dbe3f0; }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: #d6deea; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #c2cde0; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* 手机底部导航 */
+.mobile-nav { display: none; }
+
+@media (max-width: 1180px) {
+  .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-2-1, .g-1-2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .side { display: none; }
+  .view { padding: 14px 14px 80px; }
+  .g3, .g2 { grid-template-columns: minmax(0, 1fr); }
+  .clock, #btn-reset { display: none; }
+  .mobile-nav {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(255, 255, 255, .97); border-top: 1px solid var(--line);
+    padding: 6px 8px; gap: 4px; overflow-x: auto; backdrop-filter: blur(8px);
+  }
+  .mobile-nav a {
+    flex: 1 0 auto; text-align: center; padding: 8px 10px; border-radius: 10px;
+    font-size: 12px; color: #475569; white-space: nowrap;
+  }
+  .mobile-nav a.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  .cal .day { min-height: 62px; padding: 4px 5px; }
+  .cal .day .tag { font-size: 9.5px; }
+  .modal { border-radius: 14px; }
+  .row2 { grid-template-columns: 1fr; }
+}
+/* ============================================================
+ *  智能投放方案页（plan.js）
+ * ============================================================ */
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl-wrap .tbl { min-width: 720px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+  background: #f1f5f9; color: #475569; font-size: 11.5px; cursor: pointer;
+  border: 1px solid transparent; transition: .15s; user-select: none;
+}
+.chip:hover { background: #e8eefb; border-color: #c7d7f5; color: var(--primary); }
+.chip:active { transform: translateY(1px); }
+
+#pl-result .kpi .k-val { font-size: 22px; }
+#pl-result .card { margin-bottom: 0; }
+
+/* ============================================================
+ *  可编辑站点：配置驱动的外观（config.js / custom.js）
+ * ============================================================ */
+body { font-size: calc(14px * var(--font-scale, 1)); }
+
+/* 内容密度 */
+body.d-compact .card-bd { padding: 10px 12px; }
+body.d-compact .tbl td { padding: 7px 10px; }
+body.d-compact .tbl th { padding: 8px 10px; }
+body.d-compact .li-row { padding: 7px 0; }
+body.d-loose .card-bd { padding: 20px 22px; }
+body.d-loose .tbl td { padding: 15px 14px; }
+body.d-loose .li-row { padding: 14px 0; }
+
+/* 内容宽度 */
+body.w-wide .view { max-width: 1760px; margin-left: auto; margin-right: auto; width: 100%; }
+body.w-narrow .view { max-width: 1060px; margin-left: auto; margin-right: auto; width: 100%; }
+
+/* 侧边栏 */
+body.side-hide .side { display: none; }
+body.side-wide .side { width: 252px; }
+
+/* 自定义页控件 */
+.seg { display: inline-flex; background: #f1f5f9; border-radius: 10px; padding: 3px; gap: 2px; }
+.seg-btn {
+  border: 0; background: transparent; padding: 6px 15px; border-radius: 8px;
+  font-size: 12.5px; color: #475569; transition: .15s;
+}
+.seg-btn:hover { color: var(--primary); }
+.seg-btn.on { background: #fff; color: var(--primary); font-weight: 600; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+
+.swatches { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sw {
+  width: 26px; height: 26px; border-radius: 8px; cursor: pointer;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line);
+}
+.sw.on { box-shadow: 0 0 0 2px var(--primary); }
+.swatches input[type="color"] {
+  width: 36px; height: 30px; padding: 0; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff; cursor: pointer;
+}
+input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+.nav-edit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+code {
+  background: #eef2f8; color: #334155; padding: 1px 5px;
+  border-radius: 5px; font-size: 11.5px; font-family: Consolas, "Courier New", monospace;
+}
+
+</style>
+  <style>
+/* ==== theme.css ==== */
+/* ============================================================
+ *  theme.css —— ★★★ 想改外观，改这一个文件就够了 ★★★
+ *
+ *  这个文件在 app.css 之后加载，所以这里的值会覆盖默认值。
+ *  改完保存 → 刷新浏览器（Ctrl + F5）→ 立刻看到效果。
+ *
+ *  注意：如果你在页面「自定义」里调过颜色/圆角/字号，那里的设置会盖住这里。
+ *        想以本文件为准，就去「自定义」点一下「恢复默认」。
+ * ============================================================ */
+
+:root {
+
+  /* ---------- ① 主色调：换一个颜色，全站按钮 / 徽章 / 地图高亮都跟着变 ---------- */
+  --primary: #2563eb;        /* 主色，试试 #0d9488 青绿 / #7c3aed 紫 / #d97706 橙 / #dc2626 红 */
+  --primary-2: #1d4ed8;      /* 主色按下 / 深色态，一般比主色深一点 */
+  --primary-soft: #eaf1ff;   /* 主色的极浅底色，用在徽章背景、选中行 */
+
+  /* ---------- ② 背景与文字 ---------- */
+  --bg: #f4f6fb;             /* 页面底色 */
+  --card: #ffffff;           /* 卡片底色 */
+  --ink: #0f172a;            /* 主文字 */
+  --ink-2: #334155;          /* 次级文字 */
+  --muted: #64748b;          /* 说明文字 */
+  --line: #e6eaf2;           /* 分割线 / 边框 */
+
+  /* ---------- ③ 语义色：成功 / 警告 / 危险 / 信息 ---------- */
+  --ok: #0f9d58;
+  --ok-soft: #e7f7ef;
+  --warn: #d97706;
+  --warn-soft: #fff4e5;
+  --danger: #dc2626;
+  --danger-soft: #fdecec;
+  --info: #0891b2;
+  --info-soft: #e6f7fb;
+
+  /* ---------- ④ 形状：圆角与阴影 ---------- */
+  --radius: 14px;            /* 卡片圆角，0 就是直角，24 就是很圆 */
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 10px 28px -14px rgba(15, 23, 42, .18);
+
+  /* ---------- ⑤ 字号倍数：1 正常，0.9 紧凑，1.1 放大 ---------- */
+  --font-scale: 1;
+}
+
+/* ============================================================
+ *  ★ 想改布局？往下改这几行
+ * ============================================================ */
+
+/* 侧边栏宽度（默认 210px 左右，改大改小都行） */
+.side {
+  /* width: 240px; */
+}
+
+/* 内容区左右留白：数值越大，页面越"透气" */
+.view {
+  /* padding: 20px 22px 40px; */
+}
+
+/* 表格行高：想让表格更紧凑就把 padding 改小 */
+.tbl td {
+  /* padding: 11px 12px; */
+}
+
+/* ============================================================
+ *  ★ 想加一点自己的东西？直接在文件末尾写覆盖样式
+ *
+ *  例：把顶部栏改成深色
+ *    .top { background: #0b1220; color: #fff; }
+ *    .top .btn { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+ *
+ *  例：卡片不要阴影
+ *    .card { box-shadow: none; border: 1px solid var(--line); }
+ * ============================================================ */
+</style>
+</head>
+<body>
+  <div class="layout">
+    <!-- 侧边导航：所有页面共用，保证操作路径一致 -->
+    <aside class="side">
+      <div class="brand">
+        <div class="logo">
+          <div class="mark">🚌</div>
+          <div>
+            <h1>广告投放管理</h1>
+            <p>湖州 · 公交 / 轨道</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="group">运营</div>
+        <a href="#/dashboard" data-route="dashboard"><span class="ico">▦</span>数据概览</a>
+        <a href="#/plan" data-route="plan"><span class="ico">◇</span>智能方案</a>
+        <a href="#/map" data-route="map"><span class="ico">◉</span>广告位地图</a>
+        <a href="#/schedule" data-route="schedule"><span class="ico">◷</span>智能排期</a>
+        <a href="#/calendar" data-route="calendar"><span class="ico">▤</span>排期日历</a>
+        <div class="group">监控与管理</div>
+        <a href="#/monitor" data-route="monitor"><span class="ico">◎</span>投放监控<span class="num" id="nav-alert-count" hidden>0</span></a>
+        <a href="#/orders" data-route="orders"><span class="ico">☰</span>投放单管理</a>
+        <div class="group">设置</div>
+        <a href="#/custom" data-route="custom"><span class="ico">✎</span>自定义</a>
+      </nav>
+
+      <div class="side-foot">
+        <b><span class="dot"></span>数据服务正常</b>
+        <div id="side-mode">本地演示数据</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div class="crumb" id="crumb"><b>数据概览</b></div>
+        <div class="top-right">
+          <span class="clock" id="clock"></span>
+          <button class="btn sm" id="btn-reset" title="恢复演示数据">重置数据</button>
+          <button class="btn sm primary" id="btn-new-order">＋ 新建投放</button>
+        </div>
+      </header>
+
+      <div class="view" id="view"></div>
+    </div>
+  </div>
+
+  <!-- 手机 / 窄窗口下的横向导航：侧边栏隐藏时仍然能切页面 -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="#/dashboard" data-route="dashboard">概览</a>
+    <a href="#/plan" data-route="plan">智能方案</a>
+    <a href="#/map" data-route="map">广告位地图</a>
+    <a href="#/schedule" data-route="schedule">智能排期</a>
+    <a href="#/calendar" data-route="calendar">排期日历</a>
+    <a href="#/monitor" data-route="monitor">投放监控</a>
+    <a href="#/orders" data-route="orders">投放单</a>
+    <a href="#/custom" data-route="custom">自定义</a>
+  </nav>
+
+  <div id="toast-root"></div>
+  <div id="modal-root"></div>
+<script>
+/* ============================================================
+ *  content.js —— ★★★ 想改文字，改这一个文件就够了 ★★★
+ *
+ *  系统名、副标题、左侧导航、面包屑标题都从这里读。
+ *  改完保存 → 刷新浏览器 → 全站文字一起变（不用一处一处找）。
+ *
+ *  注意：页面「自定义」里也能改文字，那里改的会盖住本文件。
+ *        想以本文件为准，去「自定义」点「恢复默认」。
+ * ============================================================ */
+window.CONTENT = {
+
+  /* ---------- ① 系统名称（左上角） ---------- */
+  brand: '广告投放管理',
+  brandSub: '湖州 · 公交 / 轨道',      // 名称下面那行小字，随便改
+
+  /* ---------- ② 左侧导航文字（key 不要改，只改后面的中文） ---------- */
+  nav: {
+    dashboard: '数据概览',
+    plan: '智能方案',
+    map: '广告位地图',
+    schedule: '智能排期',
+    calendar: '排期日历',
+    monitor: '投放监控',
+    orders: '投放单管理',
+    custom: '自定义'
+  },
+
+  /* ---------- ③ 面包屑 / 浏览器标签页里的页面名 ---------- */
+  titles: {
+    dashboard: '数据概览',
+    plan: '智能投放方案',
+    map: '广告位地图',
+    schedule: '智能排期',
+    calendar: '排期日历',
+    monitor: '投放监控',
+    orders: '投放单管理',
+    custom: '自定义站点'
+  }
+};
+/* ============================================================
+ *  config.js —— 站点配置层（"可编辑网站"的地基）
+ *
+ *  这里集中存放所有"可以改的东西"：系统名称、导航文字、主色调、
+ *  布局密度、内容宽度、侧边栏、字号、圆角、语言……
+ *  页面上的「自定义」页就是改这个对象，改完立刻生效并写进 localStorage。
+ *
+ *  想手工改：直接改 DEF 里的默认值即可（改完刷新页面就能看到）。
+ * ============================================================ */
+window.CFG = (function () {
+  'use strict';
+
+  var KEY = 'adp_cfg_v1';
+
+  /* ---------- 默认配置 ----------
+   *  文字与导航从 content.js 读（想改文案就去改那个文件）；
+   *  颜色 / 圆角 / 字号默认留空，表示"用 theme.css 里的值"，
+   *  只有当你在「自定义」页调过，才会写进这里覆盖主题文件。
+   * ---------------------------------------------------------- */
+  var C = window.CONTENT || {};
+  var DEF = {
+    brand: C.brand || '广告投放管理',                    // 取自 content.js
+    brandSub: C.brandSub || '湖州 · 公交 / 轨道',         // 取自 content.js
+    lang: 'zh',                     // zh 中文 / en 英文（界面框架）
+    primary: '',                    // 空 = 跟随 theme.css 的 --primary
+    radius: 0,                      // 0 = 跟随 theme.css 的 --radius
+    fontScale: 1,                   // 全局字号倍数（1 = 正常）
+    density: 'normal',              // compact 紧凑 / normal 常规 / loose 宽松
+    width: 'normal',                // wide 宽屏 / normal 标准 / narrow 窄屏
+    side: 'show',                   // show 显示 / hide 隐藏 / wide 加宽
+    nav: C.nav ? clone(C.nav) : {
+      dashboard: '数据概览',
+      plan: '智能方案',
+      map: '广告位地图',
+      schedule: '智能排期',
+      calendar: '排期日历',
+      monitor: '投放监控',
+      orders: '投放单管理',
+      custom: '自定义'
+    }
+  };
+
+  var EN_NAV = {
+    dashboard: 'Dashboard', plan: 'AI Plan', map: 'Map', schedule: 'Scheduling',
+    calendar: 'Calendar', monitor: 'Monitor', orders: 'Orders', custom: 'Customize'
+  };
+
+  var cfg = null;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function load() {
+    var base = clone(DEF);
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        Object.keys(obj).forEach(function (k) {
+          if (k === 'nav') {
+            Object.keys(obj.nav).forEach(function (n) { base.nav[n] = obj.nav[n]; });
+          } else if (obj[k] !== undefined && obj[k] !== null) {
+            base[k] = obj[k];
+          }
+        });
+      }
+    } catch (e) { /* localStorage 不可用就用默认值 */ }
+    return base;
+  }
+
+  function save() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  /* ---------- 颜色计算：一个主色派生出深色和浅色 ---------- */
+  function hexToRgb(h) {
+    h = String(h).replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+  function mix(hex, target, ratio) {
+    var c = hexToRgb(hex);
+    var t = hexToRgb(target);
+    var r = Math.round(c.r + (t.r - c.r) * ratio);
+    var g = Math.round(c.g + (t.g - c.g) * ratio);
+    var b = Math.round(c.b + (t.b - c.b) * ratio);
+    return '#' + [r, g, b].map(function (v) {
+      return ('0' + v.toString(16)).slice(-2);
+    }).join('');
+  }
+
+  /* ---------- 导航文字：只替换文字节点，保留图标和角标 ---------- */
+  function setNavLabel(a, text) {
+    Array.prototype.slice.call(a.childNodes).forEach(function (n) {
+      if (n.nodeType === 3 && n.textContent.trim()) a.removeChild(n);
+    });
+    var badge = a.querySelector('.num');
+    var node = document.createTextNode(text);
+    if (badge) a.insertBefore(node, badge);
+    else a.appendChild(node);
+  }
+
+  /* ---------- 应用配置到页面 ---------- */
+  function apply() {
+    if (!cfg) cfg = load();
+    var root = document.documentElement;
+
+    /* 颜色 / 圆角 / 字号：只有用户改过才写成内联样式，否则交给 theme.css */
+    if (cfg.primary) {
+      root.style.setProperty('--primary', cfg.primary);
+      root.style.setProperty('--primary-2', mix(cfg.primary, '#000000', 0.16));
+      root.style.setProperty('--primary-soft', mix(cfg.primary, '#ffffff', 0.90));
+    } else {
+      root.style.removeProperty('--primary');
+      root.style.removeProperty('--primary-2');
+      root.style.removeProperty('--primary-soft');
+    }
+    if (cfg.radius) root.style.setProperty('--radius', cfg.radius + 'px');
+    else root.style.removeProperty('--radius');
+    if (cfg.fontScale && cfg.fontScale !== 1) root.style.setProperty('--font-scale', cfg.fontScale);
+    else root.style.removeProperty('--font-scale');
+    root.lang = cfg.lang === 'en' ? 'en' : 'zh-CN';
+
+    /* 布局类名（先清掉旧的，再挂新的） */
+    var b = document.body;
+    if (b) {
+      b.className = b.className
+        .replace(/\b(side|d|w)-(show|hide|wide|compact|normal|loose|narrow)\b/g, '')
+        .replace(/\s+/g, ' ').trim();
+      b.classList.add('side-' + cfg.side, 'd-' + cfg.density, 'w-' + cfg.width);
+    }
+
+    /* 品牌名 */
+    var h1 = document.querySelector('.brand h1');
+    var p = document.querySelector('.brand p');
+    if (h1) h1.textContent = cfg.brand;
+    if (p) p.textContent = cfg.brandSub;
+
+    /* 导航文字 */
+    var labels = cfg.lang === 'en' ? EN_NAV : cfg.nav;
+    Array.prototype.forEach.call(document.querySelectorAll('#nav a'), function (a) {
+      var k = a.getAttribute('data-route');
+      if (k && labels[k]) setNavLabel(a, labels[k]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#mobile-nav a'), function (a) {
+      var k = a.getAttribute('data-route');
+      if (k && labels[k]) a.textContent = labels[k];
+    });
+
+    /* 浏览器标签页标题 */
+    document.title = cfg.brand + (cfg.lang === 'en' ? ' · Ad Placement' : ' · 广告投放管理系统');
+  }
+
+  function set(patch) {
+    Object.keys(patch).forEach(function (k) {
+      if (k === 'nav') {
+        Object.keys(patch.nav).forEach(function (n) { cfg.nav[n] = patch.nav[n]; });
+      } else {
+        cfg[k] = patch[k];
+      }
+    });
+    save();
+    apply();
+  }
+
+  function reset() {
+    cfg = clone(DEF);
+    save();
+    apply();
+  }
+
+  cfg = load();
+
+  return {
+    get value() { return cfg; },
+    DEF: DEF, EN_NAV: EN_NAV,
+    set: set, reset: reset, apply: apply, save: save,
+    mix: mix
+  };
+})();
+/* ============================================================
+ *  util.js  —— 公共工具函数（无依赖，file:// 直接可用）
+ *  日期统一使用 'YYYY-MM-DD' 字符串，字典序即时间序
+ * ============================================================ */
+window.U = (function () {
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function parse(s) {
+    var p = String(s).split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fmt(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function today() {
+    var d = new Date();
+    return fmt(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+  }
+  function addDays(s, n) {
+    var d = parse(s);
+    d.setDate(d.getDate() + n);
+    return fmt(d);
+  }
+  /* b - a，单位天 */
+  function diffDays(a, b) {
+    return Math.round((parse(b).getTime() - parse(a).getTime()) / 86400000);
+  }
+  function clampDate(s) { return s; }
+  function inRange(day, start, end) { return day >= start && day <= end; }
+  function eachDay(start, end) {
+    var out = [], cur = start, guard = 0;
+    while (cur <= end && guard < 3000) { out.push(cur); cur = addDays(cur, 1); guard++; }
+    return out;
+  }
+  function startOfMonth(s) {
+    var d = parse(s);
+    return fmt(new Date(d.getFullYear(), d.getMonth(), 1));
+  }
+  function addMonths(s, n) {
+    var d = parse(s);
+    return fmt(new Date(d.getFullYear(), d.getMonth() + n, 1));
+  }
+  function daysInMonth(s) {
+    var d = parse(s);
+    return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  }
+  function monthLabel(s) {
+    var d = parse(s);
+    return d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月';
+  }
+  /* 周一为一周第一天，返回该月日历矩阵（含前后补位，null 表示非本月） */
+  function monthMatrix(monthStart) {
+    var first = parse(monthStart);
+    var offset = (first.getDay() + 6) % 7; // 周一=0
+    var cells = [], i;
+    for (i = 0; i < offset; i++) cells.push(null);
+    var n = daysInMonth(monthStart);
+    for (i = 1; i <= n; i++) {
+      cells.push(monthStart.slice(0, 8) + pad(i));
+    }
+    while (cells.length % 7 !== 0) cells.push(null);
+    return cells;
+  }
+  function weekdayCN(s) {
+    return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][parse(s).getDay()];
+  }
+  function money(n) {
+    if (n === null || n === undefined || isNaN(n)) return '-';
+    return '¥' + Number(n).toLocaleString('zh-CN');
+  }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function uid(prefix) {
+    return (prefix || 'ID') + Date.now().toString(36).slice(-5) + Math.floor(Math.random() * 90 + 10);
+  }
+  /* 百分比（0–100，保留整数） */
+  function pct(a, b) {
+    if (!b) return 0;
+    return Math.max(0, Math.min(100, Math.round((a / b) * 100)));
+  }
+  function nowTime() {
+    var d = new Date();
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function nowStamp() {
+    var d = new Date();
+    return fmt(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  return {
+    pad: pad, parse: parse, fmt: fmt, today: today, addDays: addDays, diffDays: diffDays,
+    inRange: inRange, eachDay: eachDay, startOfMonth: startOfMonth, addMonths: addMonths,
+    daysInMonth: daysInMonth, monthLabel: monthLabel, monthMatrix: monthMatrix,
+    weekdayCN: weekdayCN, money: money, esc: esc, uid: uid, pct: pct,
+    nowTime: nowTime, nowStamp: nowStamp
+  };
+})();
+/* ============================================================
+ *  data.js —— 数据层
+ *  线路 / 站点 / 广告位 / 投放单 / 排队单 / 事件日志
+ *  默认写入 localStorage；若不可用则退化为内存，保证 demo 不崩
+ * ============================================================ */
+window.DB = (function () {
+  var KEY = 'adp_db_v4';
+
+  /* ---------- 站点真实坐标（湖州） ---------- */
+  var ROUTES = [
+    {
+      id: 'L12', name: '湖州 12 路', type: 'bus', color: '#2563eb',
+      ridership: 18200, audience: '通勤族 / 学生',
+      stations: [
+        { name: '湖州火车站', lat: 30.8620, lng: 120.0370 },
+        { name: '浙北大厦', lat: 30.8890, lng: 120.0820 },
+        { name: '人民广场', lat: 30.8950, lng: 120.0910 },
+        { name: '湖州学院', lat: 30.9060, lng: 120.1250 },
+        { name: '东部新城万达', lat: 30.9160, lng: 120.1390 }
+      ]
+    },
+    {
+      id: 'L3', name: '湖州 3 路', type: 'bus', color: '#0d9488',
+      ridership: 12300, audience: '社区居民',
+      stations: [
+        { name: '汽车总站', lat: 30.8720, lng: 120.0640 },
+        { name: '人民广场', lat: 30.8950, lng: 120.0910 },
+        { name: '市图书馆', lat: 30.8990, lng: 120.1080 },
+        { name: '湖州学院', lat: 30.9060, lng: 120.1250 }
+      ]
+    },
+    {
+      id: 'L29', name: '湖州 29 路', type: 'bus', color: '#d97706',
+      ridership: 9600, audience: '游客 / 家庭',
+      stations: [
+        { name: '太湖度假区', lat: 30.9330, lng: 120.0590 },
+        { name: '太湖路', lat: 30.9120, lng: 120.0750 },
+        { name: '浙北大厦', lat: 30.8890, lng: 120.0820 },
+        { name: '人民广场', lat: 30.8950, lng: 120.0910 }
+      ]
+    },
+    {
+      id: 'M1', name: '轨道交通 1 号线（示意）', type: 'metro', color: '#7c3aed',
+      ridership: 26400, audience: '全龄段',
+      stations: [
+        { name: '湖州站', lat: 30.8620, lng: 120.0370 },
+        { name: '银泰城', lat: 30.8900, lng: 120.0960 },
+        { name: '市民中心', lat: 30.9000, lng: 120.1050 },
+        { name: '奥体中心', lat: 30.9250, lng: 120.1180 }
+      ]
+    }
+  ];
+
+  /* ---------- 广告位 ---------- */
+  var SLOT_SEED = [
+    { id: 'S01', name: '火车站·站台灯箱 A', station: '湖州火车站', routeId: 'L12', type: '站台灯箱', price: 180, size: '3.0m × 1.5m', daily: 8000 },
+    { id: 'S02', name: '火车站·候车亭 B', station: '湖州火车站', routeId: 'L12', type: '候车亭', price: 220, size: '2.4m × 1.8m', daily: 7200 },
+    { id: 'S03', name: '浙北大厦·车身广告', station: '浙北大厦', routeId: 'L12', type: '车身广告', price: 320, size: '整车包覆', daily: 15000 },
+    { id: 'S04', name: '人民广场·站台灯箱', station: '人民广场', routeId: 'L12', type: '站台灯箱', price: 260, size: '3.0m × 1.5m', daily: 12600 },
+    { id: 'S05', name: '人民广场·电子屏', station: '人民广场', routeId: 'L12', type: '电子屏', price: 400, size: '1920×1080', daily: 21000 },
+    { id: 'S06', name: '湖州学院·候车亭', station: '湖州学院', routeId: 'L12', type: '候车亭', price: 150, size: '2.4m × 1.8m', daily: 9000 },
+    { id: 'S07', name: '万达广场·车身广告', station: '东部新城万达', routeId: 'L12', type: '车身广告', price: 300, size: '整车包覆', daily: 16800 },
+    { id: 'S08', name: '汽车总站·灯箱', station: '汽车总站', routeId: 'L3', type: '站台灯箱', price: 200, size: '3.0m × 1.5m', daily: 8600 },
+    { id: 'S09', name: '市图书馆·候车亭', station: '市图书馆', routeId: 'L3', type: '候车亭', price: 160, size: '2.4m × 1.8m', daily: 5400 },
+    { id: 'S10', name: '湖州学院·站台灯箱', station: '湖州学院', routeId: 'L3', type: '站台灯箱', price: 170, size: '3.0m × 1.5m', daily: 7700 },
+    { id: 'S11', name: '太湖路·车身广告', station: '太湖路', routeId: 'L29', type: '车身广告', price: 280, size: '整车包覆', daily: 10200 },
+    { id: 'S12', name: '奥体中心·电子屏', station: '奥体中心', routeId: 'M1', type: '电子屏', price: 450, size: '2560×1440', daily: 24000 }
+  ];
+
+  /* ---------- 初始投放单（相对今天生成，任何时候打开都有"正在占用"的效果） ---------- */
+  function seedOrders() {
+    var t = U.today();
+    return [
+      { id: 'O1001', slotId: 'S01', adTitle: '双十一家电狂欢节', client: '苏宁易购', start: U.addDays(t, -14), end: U.addDays(t, 11), budget: 12000, status: 'active', createdAt: U.addDays(t, -20) },
+      { id: 'O1002', slotId: 'S03', adTitle: '新能源汽车试驾季', client: '比亚迪湖州店', start: U.addDays(t, -9), end: U.addDays(t, 6), budget: 18000, status: 'active', createdAt: U.addDays(t, -15) },
+      { id: 'O1003', slotId: 'S04', adTitle: '秋冬新品奶茶', client: '茶百道', start: U.addDays(t, -25), end: U.addDays(t, 1), budget: 8600, status: 'active', createdAt: U.addDays(t, -28) },
+      { id: 'O1004', slotId: 'S05', adTitle: '湖州马拉松报名', client: '市体育局', start: U.addDays(t, -6), end: U.addDays(t, 30), budget: 26000, status: 'active', createdAt: U.addDays(t, -10) },
+      { id: 'O1005', slotId: 'S07', adTitle: '跨年购房节', client: '湖州新城地产', start: U.addDays(t, 5), end: U.addDays(t, 35), budget: 32000, status: 'pending', createdAt: U.addDays(t, -3) },
+      { id: 'O1006', slotId: 'S09', adTitle: '开学季图书满减', client: '新华书店', start: U.addDays(t, -30), end: U.addDays(t, -2), budget: 5200, status: 'active', createdAt: U.addDays(t, -35) },
+      { id: 'O1007', slotId: 'S11', adTitle: '太湖湾温泉度假', client: '太湖湾度假区', start: U.addDays(t, -12), end: U.addDays(t, 45), budget: 28000, status: 'active', createdAt: U.addDays(t, -16) },
+      { id: 'O1008', slotId: 'S12', adTitle: '湖州车展', client: '湖州国际会展', start: U.addDays(t, 8), end: U.addDays(t, 22), budget: 21000, status: 'pending', createdAt: U.addDays(t, -1) },
+      { id: 'O1009', slotId: 'S02', adTitle: '中秋月饼礼盒', client: '五芳斋', start: U.addDays(t, -60), end: U.addDays(t, -30), budget: 4800, status: 'ended', createdAt: U.addDays(t, -65) },
+      { id: 'O1010', slotId: 'S01', adTitle: '国庆黄金周旅游', client: '中青旅', start: U.addDays(t, -70), end: U.addDays(t, -40), budget: 9800, status: 'ended', createdAt: U.addDays(t, -75) },
+      { id: 'O1011', slotId: 'S08', adTitle: '医保政策宣传', client: '市医保局', start: U.addDays(t, -5), end: U.addDays(t, 25), budget: 15000, status: 'active', createdAt: U.addDays(t, -8) },
+      { id: 'O1012', slotId: 'S06', adTitle: '校园音乐节', client: '湖州学院学生会', start: U.addDays(t, 3), end: U.addDays(t, 12), budget: 3600, status: 'pending', createdAt: U.addDays(t, -2) }
+    ];
+  }
+
+  function seedLogs() {
+    return [
+      { time: U.nowStamp(), level: 'info', text: '系统初始化完成，已加载 4 条线路 / 12 个广告位' },
+      { time: U.nowStamp(), level: 'warn', text: 'S09 投放单 O1006 已到期 2 天，状态仍为「投放中」' }
+    ];
+  }
+
+  function seed() {
+    return { routes: ROUTES, slots: SLOT_SEED, orders: seedOrders(), logs: seedLogs() };
+  }
+
+  /* ---------- 持久化 ---------- */
+  var memoryOnly = false;
+  var state = null;
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && obj.slots && obj.orders && obj.routes) return obj;
+      }
+    } catch (e) { memoryOnly = true; }
+    var fresh = seed();
+    save(fresh);
+    return fresh;
+  }
+  function save(obj) {
+    state = obj || state;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {
+      memoryOnly = true;
+    }
+  }
+
+  state = load();
+
+  /* ---------- 投影：经纬度 → SVG 坐标 ---------- */
+  function project() {
+    var lats = [], lngs = [];
+    ROUTES.forEach(function (r) {
+      r.stations.forEach(function (s) { lats.push(s.lat); lngs.push(s.lng); });
+    });
+    var minLat = Math.min.apply(null, lats), maxLat = Math.max.apply(null, lats);
+    var minLng = Math.min.apply(null, lngs), maxLng = Math.max.apply(null, lngs);
+    var W = 1000, H = 640, padX = 70, padY = 70;
+    var spanLat = (maxLat - minLat) || 0.01, spanLng = (maxLng - minLng) || 0.01;
+    var scale = Math.min((W - padX * 2) / spanLng, (H - padY * 2) / spanLat);
+    var offX = (W - spanLng * scale) / 2, offY = (H - spanLat * scale) / 2;
+    function xy(lat, lng) {
+      return {
+        x: offX + (lng - minLng) * scale,
+        y: offY + (maxLat - lat) * scale
+      };
+    }
+    state.routes.forEach(function (r) {
+      r.points = r.stations.map(function (s) {
+        var p = xy(s.lat, s.lng);
+        return { name: s.name, x: p.x, y: p.y, lat: s.lat, lng: s.lng };
+      });
+    });
+  }
+  project();
+
+  /* ---------- 查询 API ---------- */
+  function slot(id) { return state.slots.find(function (s) { return s.id === id; }) || null; }
+  function route(id) { return state.routes.find(function (r) { return r.id === id; }) || null; }
+  function ordersOf(slotId) { return state.orders.filter(function (o) { return o.slotId === slotId; }); }
+  function activeOrders() {
+    var t = U.today();
+    return state.orders.filter(function (o) {
+      return (o.status === 'active' || o.status === 'pending') && o.end >= t;
+    });
+  }
+  function stationPoint(stationName) {
+    var found = null;
+    state.routes.some(function (r) {
+      return r.points.some(function (p) {
+        if (p.name === stationName) { found = p; return true; }
+        return false;
+      });
+    });
+    return found;
+  }
+
+  /* ---------- 写操作 ---------- */
+  function addOrder(o) {
+    state.orders.unshift(o);
+    save();
+    return o;
+  }
+  function patchOrder(id, patch) {
+    var o = state.orders.find(function (x) { return x.id === id; });
+    if (!o) return null;
+    Object.keys(patch).forEach(function (k) { o[k] = patch[k]; });
+    save();
+    return o;
+  }
+  function removeOrder(id) {
+    state.orders = state.orders.filter(function (o) { return o.id !== id; });
+    save();
+  }
+  function log(level, text) {
+    state.logs.unshift({ time: U.nowStamp(), level: level || 'info', text: text });
+    if (state.logs.length > 80) state.logs.length = 80;
+    save();
+  }
+  function reset() {
+    state = seed();
+    project();
+    save();
+  }
+
+  return {
+    get state() { return state; },
+    get routes() { return state.routes; },
+    get slots() { return state.slots; },
+    get orders() { return state.orders; },
+    get logs() { return state.logs; },
+    get memoryOnly() { return memoryOnly; },
+    slot: slot, route: route, ordersOf: ordersOf, activeOrders: activeOrders,
+    stationPoint: stationPoint, addOrder: addOrder, patchOrder: patchOrder,
+    removeOrder: removeOrder, log: log, reset: reset, save: save, project: project
+  };
+})();
+/* ============================================================
+ *  schedule.js —— 排期引擎（本系统的核心算法）
+ *
+ *  解决的问题：广告位是"独占资源"，用户想要的档期不一定空闲。
+ *  因此每次查询都要回答四个问题：
+ *    1) 这段档期能不能投？冲突在哪几段？
+ *    2) 如果被占用，占用方是谁、占用到哪天、哪天释放？
+ *    3) 我要等多久才能投？最早可开始日期是哪天？
+ *    4) 不想等的话，有哪些替代广告位？各自要等多久？
+ * ============================================================ */
+window.SCH = (function () {
+
+  var BLOCKING = { active: 1, pending: 1, waiting: 1 };   // 占用档期的状态
+  var HORIZON = 365;                                       // 向后搜索 365 天
+
+  /* ---------- 基础：某广告位所有占用区间（已合并） ---------- */
+  function busyIntervals(slotId, excludeId) {
+    var list = DB.ordersOf(slotId)
+      .filter(function (o) {
+        return BLOCKING[o.status] && o.id !== excludeId;
+      })
+      .map(function (o) { return { start: o.start, end: o.end, order: o }; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+
+    var merged = [];
+    list.forEach(function (iv) {
+      var last = merged[merged.length - 1];
+      if (last && iv.start <= U.addDays(last.end, 1)) {
+        if (iv.end > last.end) last.end = iv.end;
+        last.orders.push(iv.order);
+      } else {
+        merged.push({ start: iv.start, end: iv.end, orders: [iv.order] });
+      }
+    });
+    return merged;
+  }
+
+  /* ---------- 某天该广告位被谁占着 ---------- */
+  function occupyingOrder(slotId, day) {
+    var hit = null;
+    DB.ordersOf(slotId).some(function (o) {
+      if (BLOCKING[o.status] && day >= o.start && day <= o.end) { hit = o; return true; }
+      return false;
+    });
+    return hit;
+  }
+
+  /* ---------- 广告位当前概览（列表 / 地图 / 面板共用） ---------- */
+  function slotSummary(slotId, day) {
+    day = day || U.today();
+    var ivs = busyIntervals(slotId);
+    var cur = null;
+    ivs.forEach(function (iv) {
+      if (day >= iv.start && day <= iv.end) cur = iv;
+    });
+
+    if (cur) {
+      var isFuture = cur.start > day;
+      return {
+        state: isFuture ? 'reserved' : 'busy',
+        label: isFuture ? '已预定' : '占用中',
+        since: cur.start,
+        until: cur.end,
+        releaseDate: U.addDays(cur.end, 1),          // 释放（可再次投放）的第一天
+        waitDays: U.diffDays(day, U.addDays(cur.end, 1)),
+        order: cur.orders[0],
+        orders: cur.orders
+      };
+    }
+
+    /* 空闲：找出下一段已被预定的时间，方便提示"抓紧投" */
+    var next = ivs.filter(function (iv) { return iv.start > day; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
+
+    return {
+      state: 'free',
+      label: '空闲',
+      since: null,
+      until: null,
+      releaseDate: day,
+      waitDays: 0,
+      nextBooked: next ? next.start : null,
+      order: null,
+      orders: []
+    };
+  }
+
+  /* ---------- 空闲窗口 ---------- */
+  function freeWindows(slotId, from, to) {
+    var ivs = busyIntervals(slotId).filter(function (iv) { return !(iv.end < from || iv.start > to); });
+    var windows = [], cur = from;
+    ivs.forEach(function (iv) {
+      if (iv.start > cur) windows.push({ start: cur, end: U.addDays(iv.start, -1) });
+      if (U.addDays(iv.end, 1) > cur) cur = U.addDays(iv.end, 1);
+    });
+    if (cur <= to) windows.push({ start: cur, end: to });
+    return windows.filter(function (w) { return w.start <= w.end; });
+  }
+
+  /* ---------- 核心：评估"这个广告位 + 这段档期" ---------- */
+  function evaluate(slotId, start, end) {
+    var total = U.diffDays(start, end) + 1;
+    if (!slotId) return { ok: false, reason: '请选择广告位' };
+    if (total <= 0) return { ok: false, reason: '结束日期必须晚于开始日期' };
+
+    var ivs = busyIntervals(slotId);
+    var conflicts = [];
+    var busyDays = 0;
+
+    ivs.forEach(function (iv) {
+      if (iv.end < start || iv.start > end) return;
+      var s = iv.start > start ? iv.start : start;
+      var e = iv.end < end ? iv.end : end;
+      busyDays += U.diffDays(s, e) + 1;
+      conflicts.push({
+        start: s, end: e, order: iv.orders[0],
+        releaseDate: U.addDays(iv.end, 1),
+        conflictDays: U.diffDays(s, e) + 1
+      });
+    });
+
+    var freeDays = Math.max(0, total - busyDays);
+    var status = conflicts.length === 0 ? 'free' : (freeDays === 0 ? 'busy' : 'partial');
+
+    /* 最早可开始：从 start 往后找第一个 ≥ total 天的空窗 */
+    var earliest = null;
+    var gaps = freeWindows(slotId, start, U.addDays(start, HORIZON));
+    for (var i = 0; i < gaps.length; i++) {
+      if (U.diffDays(gaps[i].start, gaps[i].end) + 1 >= total) {
+        earliest = {
+          start: gaps[i].start,
+          end: U.addDays(gaps[i].start, total - 1),
+          waitDays: U.diffDays(start, gaps[i].start)
+        };
+        break;
+      }
+    }
+
+    /* 当前占用情况 */
+    var cur = slotSummary(slotId, start);
+
+    /* 每段冲突的"释放日"去重，用于展示 */
+    var releases = [];
+    conflicts.forEach(function (c) {
+      if (releases.indexOf(c.releaseDate) === -1) releases.push(c.releaseDate);
+    });
+
+    return {
+      ok: true,
+      slotId: slotId,
+      start: start,
+      end: end,
+      totalDays: total,
+      status: status,                     // free / partial / busy
+      statusLabel: status === 'free' ? '档期可用' : status === 'partial' ? '部分冲突' : '档期已满',
+      conflicts: conflicts,
+      busyDays: busyDays,
+      freeDays: freeDays,
+      coverage: U.pct(busyDays, total),
+      earliest: earliest,                 // null 表示一年内都排不下
+      releaseDates: releases,
+      current: cur,
+      windows: freeWindows(slotId, start, end)
+    };
+  }
+
+  /* ---------- 推荐替代广告位 ---------- */
+  function recommend(baseSlotId, start, end, opts) {
+    opts = opts || {};
+    var base = DB.slot(baseSlotId);
+    var rows = [];
+
+    DB.slots.forEach(function (s) {
+      if (s.id === baseSlotId) return;
+      var ev = evaluate(s.id, start, end);
+      if (!ev.ok) return;
+      if (!ev.earliest) return;                       // 一年内排不进，不考虑
+
+      var sameRoute = base && s.routeId === base.routeId;
+      var sameType = base && s.type === base.type;
+
+      /* 排序分：等待天数为主，同线路 / 同类型加分 */
+      var score = ev.earliest.waitDays * 10 - (sameRoute ? 6 : 0) - (sameType ? 3 : 0);
+      rows.push({
+        slot: s,
+        route: DB.route(s.routeId),
+        eval: ev,
+        sameRoute: sameRoute,
+        sameType: sameType,
+        waitDays: ev.earliest.waitDays,
+        firstStart: ev.earliest.start,
+        score: score,
+        days: ev.totalDays,
+        cost: s.price * ev.totalDays
+      });
+    });
+
+    rows.sort(function (a, b) { return a.score - b.score; });
+
+    if (opts.sameRouteOnly) rows = rows.filter(function (r) { return r.sameRoute; });
+    if (opts.maxDays !== undefined) rows = rows.filter(function (r) { return r.waitDays <= opts.maxDays; });
+
+    return rows.slice(0, opts.limit || 5);
+  }
+
+  /* ---------- 甘特条：未来 N 天的占用 / 空闲分段 ---------- */
+  function gantt(slotId, from, days) {
+    var to = U.addDays(from, days - 1);
+    var ivs = busyIntervals(slotId).filter(function (iv) { return !(iv.end < from || iv.start > to); });
+    var segs = [], cur = from;
+    ivs.forEach(function (iv) {
+      var s = iv.start < from ? from : iv.start;
+      var e = iv.end > to ? to : iv.end;
+      if (s > cur) segs.push({ type: 'free', start: cur, end: U.addDays(s, -1) });
+      segs.push({ type: 'busy', start: s, end: e, order: iv.orders[0] });
+      cur = U.addDays(e, 1);
+    });
+    if (cur <= to) segs.push({ type: 'free', start: cur, end: to });
+
+    return segs.map(function (sg) {
+      return {
+        type: sg.type,
+        start: sg.start,
+        end: sg.end,
+        order: sg.order || null,
+        left: (U.diffDays(from, sg.start) / days) * 100,
+        width: ((U.diffDays(sg.start, sg.end) + 1) / days) * 100
+      };
+    });
+  }
+
+  /* ---------- 一个广告位最近一次"空闲了多久"（用于空置预警） ---------- */
+  function idleDays(slotId, day) {
+    day = day || U.today();
+    var last = null;
+    DB.ordersOf(slotId).forEach(function (o) {
+      if (o.end < day && (!last || o.end > last)) last = o.end;
+    });
+    var summary = slotSummary(slotId, day);
+    if (summary.state !== 'free') return 0;
+    return last ? U.diffDays(last, day) : 999;
+  }
+
+  /* ---------- 监控告警 ---------- */
+  function alerts() {
+    var t = U.today();
+    var out = [];
+
+    DB.orders.forEach(function (o) {
+      var slot = DB.slot(o.slotId);
+      var slotName = slot ? slot.name : o.slotId;
+
+      if (o.status === 'active' && o.end < t) {
+        out.push({ level: 'error', code: 'EXPIRED', title: '已过期未下架', slotId: o.slotId,
+          text: slotName + ' 的《' + o.adTitle + '》已于 ' + o.end + ' 到期，但仍为「投放中」，请下架或续投。',
+          orderId: o.id });
+      } else if (o.status === 'active' && U.diffDays(t, o.end) <= 3) {
+        out.push({ level: 'warn', code: 'ENDING', title: '即将到期', slotId: o.slotId,
+          text: slotName + ' 的《' + o.adTitle + '》还有 ' + (U.diffDays(t, o.end) + 1) + ' 天到期（' + o.end + '），可提前安排续投。',
+          orderId: o.id });
+      } else if (o.status === 'pending' && o.start > t && U.diffDays(t, o.start) <= 2) {
+        out.push({ level: 'info', code: 'STARTING', title: '即将上线', slotId: o.slotId,
+          text: slotName + ' 的《' + o.adTitle + '》将于 ' + o.start + ' 开始投放。',
+          orderId: o.id });
+      }
+    });
+
+    DB.slots.forEach(function (s) {
+      if (idleDays(s.id, t) >= 7) {
+        out.push({ level: 'warn', code: 'IDLE', title: '资源空置', slotId: s.id,
+          text: s.name + ' 已空闲 ' + (idleDays(s.id, t) > 365 ? '较长时间' : idleDays(s.id, t) + ' 天') + '，建议调价或打包销售。',
+          orderId: null });
+      }
+    });
+
+    var waiting = DB.orders.filter(function (o) { return o.status === 'waiting'; });
+    if (waiting.length) {
+      out.push({ level: 'info', code: 'QUEUE', title: '排队待处理', slotId: null,
+        text: '当前有 ' + waiting.length + ' 条投放申请在排队等待档期，请及时确认或改期。', orderId: null });
+    }
+
+    var rank = { error: 0, warn: 1, info: 2 };
+    out.sort(function (a, b) { return rank[a.level] - rank[b.level]; });
+    return out;
+  }
+
+  return {
+    busyIntervals: busyIntervals,
+    occupyingOrder: occupyingOrder,
+    slotSummary: slotSummary,
+    freeWindows: freeWindows,
+    evaluate: evaluate,
+    recommend: recommend,
+    gantt: gantt,
+    idleDays: idleDays,
+    alerts: alerts
+  };
+})();
+/* ============================================================
+ *  map.js —— 广告位地图（SVG 自绘，不依赖任何外部瓦片）
+ *  设计说明：站点经纬度投影到 1000×640 画布，点击站点查看该站
+ *  全部广告位的占用状态、释放日期与等待天数，并可直接跳转排期。
+ * ============================================================ */
+window.MAPV = (function () {
+  var st = { line: 'all', status: 'all', station: null };
+
+  function slotColor(sum) {
+    if (sum.state === 'busy') return '#ef4444';
+    if (sum.state === 'reserved') return '#f59e0b';
+    return '#10b981';
+  }
+
+  function stationInfo(name) {
+    var slots = DB.slots.filter(function (s) { return s.station === name; });
+    var busy = 0, free = 0;
+    slots.forEach(function (s) {
+      var sum = SCH.slotSummary(s.id);
+      if (sum.state === 'busy' || sum.state === 'reserved') busy++; else free++;
+    });
+    return { slots: slots, busy: busy, free: free };
+  }
+
+  function visible(routeId, info) {
+    if (st.line !== 'all' && routeId !== st.line) return false;
+    if (st.status === 'free' && info.busy > 0) return false;
+    if (st.status === 'busy' && info.free > 0) return false;
+    return true;
+  }
+
+  function svgMarkup(compact) {
+    var out = [];
+    out.push('<svg class="map-svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="线路与广告位分布图">');
+    out.push('<defs>');
+    out.push('<pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">' +
+      '<path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e8eefb" stroke-width="1"/></pattern>');
+    out.push('<linearGradient id="water" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#eff6ff"/></linearGradient>');
+    out.push('</defs>');
+    out.push('<rect width="1000" height="640" fill="#fbfdff"/>');
+    out.push('<rect width="1000" height="640" fill="url(#grid)"/>');
+    /* 太湖示意水域 */
+    out.push('<ellipse cx="120" cy="120" rx="150" ry="86" fill="url(#water)" opacity=".85"/>');
+    out.push('<text x="120" y="124" text-anchor="middle" font-size="12" fill="#93b4d8">太 湖</text>');
+
+    DB.routes.forEach(function (r) {
+      var pts = r.points;
+      if (!pts || pts.length < 2) return;
+      var dim = (st.line === 'all' || st.line === r.id) ? 1 : 0.16;
+
+      var d = pts.map(function (p, i) {
+        return (i === 0 ? 'M ' : 'L ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+      }).join(' ');
+
+      out.push('<g opacity="' + dim + '">');
+      /* 线路光晕 */
+      out.push('<path d="' + d + '" fill="none" stroke="' + r.color + '" stroke-width="12" opacity=".14" stroke-linecap="round" stroke-linejoin="round"/>');
+      out.push('<path d="' + d + '" fill="none" stroke="' + r.color + '" stroke-width="4" ' +
+        (r.type === 'metro' ? 'stroke-dasharray="12 8" ' : '') + 'stroke-linecap="round" stroke-linejoin="round"/>');
+
+      /* 站点与广告位 */
+      pts.forEach(function (p) {
+        var info2 = stationInfo(p.name);
+        var color = info2.free > 0 && info2.busy === 0 ? '#10b981' : (info2.busy > 0 && info2.free === 0 ? '#ef4444' : '#f59e0b');
+        var sel = st.station === p.name;
+        var hideByStatus = (st.status === 'free' && info2.busy > 0) || (st.status === 'busy' && info2.free > 0);
+        out.push('<g class="st-group" data-station="' + U.esc(p.name) + '" opacity="' + (hideByStatus ? 0.18 : 1) + '" style="cursor:pointer">');
+        if (sel) out.push('<circle cx="' + p.x + '" cy="' + p.y + '" r="16" fill="none" stroke="' + r.color + '" stroke-width="2" opacity=".55"/>');
+        out.push('<circle cx="' + p.x + '" cy="' + p.y + '" r="9" fill="#fff" stroke="' + r.color + '" stroke-width="3"/>');
+        out.push('<circle cx="' + p.x + '" cy="' + p.y + '" r="3.6" fill="' + color + '"/>');
+        /* 站名 */
+        var anchor = p.x > 820 ? 'end' : (p.x < 180 ? 'start' : 'middle');
+        var dy = p.y > 560 ? -16 : 24;
+        out.push('<text x="' + p.x + '" y="' + (p.y + dy) + '" text-anchor="' + anchor + '" font-size="12" fill="#334155" font-weight="500">' + U.esc(p.name) + '</text>');
+        /* 广告位数量角标 */
+        if (info2.slots.length) {
+          out.push('<g transform="translate(' + (p.x + 11) + ',' + (p.y - 11) + ')">');
+          out.push('<circle r="7.5" fill="' + color + '"/>');
+          out.push('<text x="0" y="3.4" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">' + info2.slots.length + '</text>');
+          out.push('</g>');
+        }
+        out.push('</g>');
+      });
+
+      /* 线路名标签 */
+      var mid = pts[Math.floor(pts.length / 2)];
+      out.push('<text x="' + (mid.x + 14) + '" y="' + (mid.y - 14) + '" font-size="11" fill="' + r.color + '" font-weight="600" opacity=".9">' + U.esc(r.name.replace('湖州 ', '').replace('（示意）', '')) + '</text>');
+      out.push('</g>');
+    });
+
+    if (!compact) {
+      out.push('<g opacity=".6"><text x="980" y="618" text-anchor="end" font-size="10.5" fill="#94a3b8">示意图 · 站点坐标采用湖州市实际经纬度投影</text></g>');
+    }
+    out.push('</svg>');
+    return out.join('');
+  }
+
+  function legend() {
+    return '<div class="map-legend">' +
+      '<div><i style="background:#10b981"></i>全部空闲</div>' +
+      '<div><i style="background:#f59e0b"></i>部分占用</div>' +
+      '<div><i style="background:#ef4444"></i>全部占用</div>' +
+      '<div style="margin-top:3px;color:#94a3b8">圆点数字 = 该站广告位数</div>' +
+      '</div>';
+  }
+
+  function panelHtml(name) {
+    if (!name) {
+      return '<div class="empty"><span class="big">◉</span>点击地图上的站点<br/>查看该站广告位占用与释放时间</div>';
+    }
+    var info = stationInfo(name);
+    var routeNames = DB.routes.filter(function (r) {
+      return r.stations.some(function (s) { return s.name === name; });
+    }).map(function (r) { return r.name; }).join(' · ');
+
+    var rows = info.slots.map(function (s) {
+      var sum = SCH.slotSummary(s.id);
+      var badge = sum.state === 'busy'
+        ? '<span class="badge danger"><span class="dot"></span>占用至 ' + sum.until + '</span>'
+        : sum.state === 'reserved'
+          ? '<span class="badge warn"><span class="dot"></span>已预定 ' + sum.since + '</span>'
+          : '<span class="badge ok"><span class="dot"></span>空闲</span>';
+      var line2 = sum.state === 'free'
+        ? (sum.nextBooked ? '下一笔预定：' + sum.nextBooked : '暂无预定，可随时投放')
+        : '释放日 ' + sum.releaseDate + ' · 需等待 ' + sum.waitDays + ' 天';
+      return '<div class="li-row">' +
+        '<div><div class="t">' + U.esc(s.name) + '</div>' +
+        '<div class="d">' + U.esc(s.type) + ' · ' + U.esc(s.size) + ' · ' + U.money(s.price) + '/天</div>' +
+        '<div class="d">' + line2 + '</div></div>' +
+        '<div class="right">' + badge + '<div style="margin-top:6px">' +
+        '<button class="btn sm primary" data-act="map-plan" data-slot="' + s.id + '">去排期</button>' +
+        '</div></div></div>';
+    }).join('');
+
+    return '<div class="card-hd"><h3>' + U.esc(name) + '</h3>' +
+      '<span class="hint">' + U.esc(routeNames) + '</span></div>' +
+      '<div class="card-bd tight">' + (rows || '<div class="empty">该站暂无广告位</div>') + '</div>';
+  }
+
+  function view() {
+    var chips = '<div class="seg" id="map-line">' +
+      '<button data-line="all" class="' + (st.line === 'all' ? 'on' : '') + '">全部线路</button>' +
+      DB.routes.map(function (r) {
+        return '<button data-line="' + r.id + '" class="' + (st.line === r.id ? 'on' : '') + '">' + U.esc(r.name.replace('（示意）', '')) + '</button>';
+      }).join('') + '</div>';
+
+    var stat = '<div class="seg" id="map-status">' +
+      '<button data-status="all" class="' + (st.status === 'all' ? 'on' : '') + '">全部状态</button>' +
+      '<button data-status="free" class="' + (st.status === 'free' ? 'on' : '') + '">仅看空闲</button>' +
+      '<button data-status="busy" class="' + (st.status === 'busy' ? 'on' : '') + '">仅看占用</button>' +
+      '</div>';
+
+    return '<div class="page-hd"><h2>广告位地图</h2>' +
+      '<p>点击站点查看占用情况、释放日期与等待天数，可直接进入排期</p>' +
+      '<div class="sp">' + chips + stat + '</div></div>' +
+      '<div class="grid g-2-1">' +
+      '<div class="card"><div class="card-hd"><h3>线路与广告位分布</h3>' +
+      '<span class="hint">绿色 = 有空位，橙色 = 部分占用，红色 = 全部占用</span></div>' +
+      '<div class="card-bd"><div class="map-wrap">' + svgMarkup(false) + legend() + '</div></div></div>' +
+      '<div class="card" id="map-panel">' + panelHtml(st.station) + '</div>' +
+      '</div>';
+  }
+
+  function mount() {
+    var root = document.getElementById('view');
+    if (!root) return;
+
+    root.querySelectorAll('#map-line button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        st.line = b.getAttribute('data-line'); APP.render();
+      });
+    });
+    root.querySelectorAll('#map-status button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        st.status = b.getAttribute('data-status'); APP.render();
+      });
+    });
+    root.querySelectorAll('[data-station]').forEach(function (g) {
+      g.addEventListener('click', function () {
+        var n = g.getAttribute('data-station');
+        st.station = (st.station === n) ? null : n;
+        APP.render();
+        if (st.station) {
+          /* 窄屏时详情面板在地图下方，自动滚过去，避免"点了没反应"的错觉 */
+          setTimeout(function () {
+            var p = document.getElementById('map-panel');
+            if (!p) return;
+            var r = p.getBoundingClientRect();
+            if (r.top > window.innerHeight - 100 || r.bottom < 60) {
+              p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 40);
+        }
+      });
+    });
+    root.querySelectorAll('[data-act="map-plan"]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var id = b.getAttribute('data-slot');
+        var s = DB.slot(id);
+        APP.go('#/schedule?slot=' + id + '&start=' + U.today() + '&days=' + 15);
+      });
+    });
+  }
+
+  function embed() {
+    return '<div class="map-wrap" style="cursor:pointer" data-act="go-map">' + svgMarkup(true) + legend() + '</div>';
+  }
+
+  return { view: view, mount: mount, embed: embed, panelHtml: panelHtml };
+})();
+/* ============================================================
+ *  calendar.js —— 排期日历
+ *  以"广告位 × 日"为最小单位展示占用 / 释放 / 空闲，
+ *  点击任意一天即可查看当天占用方并在该日下单或改期。
+ * ============================================================ */
+window.CALV = (function () {
+  var st = { slotId: 'S01', month: null, day: null };
+
+  function ensure() {
+    if (!st.month) st.month = U.startOfMonth(U.today());
+    if (!st.day) st.day = U.today();
+  }
+
+  function dayInfo(ivs, day) {
+    var t = U.today();
+    for (var i = 0; i < ivs.length; i++) {
+      if (day >= ivs[i].start && day <= ivs[i].end) {
+        return { type: day < t ? 'pastbusy' : 'busy', iv: ivs[i] };
+      }
+    }
+    for (var j = 0; j < ivs.length; j++) {
+      if (U.addDays(ivs[j].end, 1) === day) return { type: 'release', iv: ivs[j] };
+    }
+    return { type: day < t ? 'past' : 'free' };
+  }
+
+  function view() {
+    ensure();
+    var slot = DB.slot(st.slotId);
+    var ivs = SCH.busyIntervals(st.slotId);
+    var cells = U.monthMatrix(st.month);
+    var t = U.today();
+
+    var monthStart = st.month, monthEnd = U.addDays(U.addMonths(st.month, 1), -1);
+    var totalDays = U.daysInMonth(st.month);
+    var busyDays = 0, releaseDays = 0;
+    U.eachDay(monthStart, monthEnd).forEach(function (d) {
+      var info = dayInfo(ivs, d);
+      if (info.type === 'busy' || info.type === 'pastbusy') busyDays++;
+      if (info.type === 'release') releaseDays++;
+    });
+    var freeDays = Math.max(0, totalDays - busyDays);
+
+    var html = [];
+    html.push('<div class="page-hd"><h2>排期日历</h2>' +
+      '<p>选择广告位查看每日占用情况，点击日期可直接下单或改期</p><div class="sp">' +
+      '<button class="btn sm" data-cal="prev">‹ 上个月</button>' +
+      '<button class="btn sm" data-cal="today">回到今天</button>' +
+      '<button class="btn sm" data-cal="next">下个月 ›</button></div></div>');
+
+    html.push('<div class="grid g-2-1">');
+
+    /* 左：日历 */
+    html.push('<div class="card"><div class="card-hd">' +
+      '<h3>' + U.monthLabel(st.month) + '</h3>' +
+      '<span class="hint" id="cal-slot-name">' + U.esc(slot.name) + '</span>' +
+      '<div class="sp"><select id="cal-slot" class="btn" style="padding:5px 8px">' +
+      DB.slots.map(function (s) {
+        return '<option value="' + s.id + '"' + (s.id === st.slotId ? ' selected' : '') + '>' +
+          U.esc(s.name) + '（' + U.esc(s.type) + '）</option>';
+      }).join('') + '</select></div></div>');
+
+    html.push('<div class="card-bd"><div class="cal">');
+    ['一', '二', '三', '四', '五', '六', '日'].forEach(function (w) {
+      html.push('<div class="wd">周' + w + '</div>');
+    });
+
+    cells.forEach(function (d) {
+      if (!d) { html.push('<div class="day out"></div>'); return; }
+      var info = dayInfo(ivs, d);
+      var cls = ['day'];
+      if (d === t) cls.push('today');
+      if (info.type === 'busy') cls.push('busy');
+      if (info.type === 'pastbusy') cls.push('busy');
+      if (info.type === 'release') cls.push('release');
+      if (d === st.day) cls.push('sel');
+      var tag = '', mark = '';
+      if (info.type === 'busy' || info.type === 'pastbusy') {
+        tag = '占用中 · ' + U.esc((info.iv.orders[0].adTitle || '').slice(0, 8));
+        mark = '<span class="mark" style="background:#fee2e2;color:#b91c1c">占</span>';
+      } else if (info.type === 'release') {
+        tag = '释放 · 可投放';
+        mark = '<span class="mark" style="background:#dcfce7;color:#15803d">放</span>';
+      } else if (info.type === 'past') {
+        tag = '已过期';
+      } else {
+        tag = '空闲';
+      }
+      html.push('<div class="' + cls.join(' ') + '" data-cal-day="' + d + '"' +
+        (d === st.day ? ' style="outline:2px solid #2563eb;outline-offset:-2px"' : '') + '>' +
+        '<div class="d">' + Number(d.slice(8)) + '</div>' +
+        '<div class="tag">' + tag + '</div>' + mark + '</div>');
+    });
+    html.push('</div>');
+
+    html.push('<div style="display:flex;gap:16px;margin-top:14px" class="legend">' +
+      '<span><i style="background:#fee2e2;border:1px solid #fecaca"></i>已占用 ' + busyDays + ' 天</span>' +
+      '<span><i style="background:#dcfce7;border:1px solid #bbf7d0"></i>释放日 ' + releaseDays + ' 天</span>' +
+      '<span><i style="background:#f3f6fc;border:1px solid #e6eaf2"></i>空闲 ' + freeDays + ' 天</span>' +
+      '<span>本月利用率 <b>' + U.pct(busyDays, totalDays) + '%</b></span>' +
+      '</div></div></div>');
+
+    /* 右：当日详情 */
+    html.push('<div class="card" id="cal-detail">' + detailHtml() + '</div>');
+    html.push('</div>');
+
+    return html.join('');
+  }
+
+  function detailHtml() {
+    ensure();
+    var day = st.day;
+    var ivs = SCH.busyIntervals(st.slotId);
+    var info = dayInfo(ivs, day);
+    var slot = DB.slot(st.slotId);
+    var sum = SCH.slotSummary(st.slotId, day);
+    var head = '<div class="card-hd"><h3>' + day + ' ' + U.weekdayCN(day) + '</h3>' +
+      '<span class="hint">' + U.esc(slot.name) + '</span></div>';
+
+    if (info.type === 'busy' || info.type === 'pastbusy') {
+      var o = info.iv.orders[0];
+      return head + '<div class="card-bd">' +
+        '<div class="note danger"><span class="ico">!</span><div>该日已被占用，无法投放。</div></div>' +
+        '<div class="li-row" style="margin-top:8px"><div><div class="t">' + U.esc(o.adTitle) + '</div>' +
+        '<div class="d">广告主：' + U.esc(o.client) + ' · 状态：' + statusText(o.status) + '</div>' +
+        '<div class="d">占用区间：' + o.start + ' → ' + o.end + '</div></div></div>' +
+        '<div class="note ok" style="margin-top:10px"><span class="ico">→</span><div>' +
+        '释放日期：<b>' + U.addDays(o.end, 1) + '</b>；若从 ' + day + ' 开始投放，需等待 <b>' +
+        (U.diffDays(day, U.addDays(o.end, 1))) + ' 天</b>。' +
+        '</div></div>' +
+        '<div style="display:flex;gap:8px;margin-top:14px">' +
+        '<button class="btn primary" data-cal-act="order" data-start="' + U.addDays(o.end, 1) + '">从释放日开始投放</button>' +
+        '<button class="btn" data-cal-act="alt">找替代广告位</button>' +
+        '</div></div>';
+    }
+
+    return head + '<div class="card-bd">' +
+      '<div class="note ok"><span class="ico">✓</span><div>该日<span class="badge ok" style="margin:0 3px">空闲</span>可直接投放。</div></div>' +
+      (sum.nextBooked ? '<div class="note info" style="margin-top:10px"><span class="ico">i</span><div>下一笔预定开始于 <b>' + sum.nextBooked +
+        '</b>，建议在此之前完成排期。</div></div>' : '') +
+      '<div style="display:flex;gap:8px;margin-top:14px">' +
+      '<button class="btn primary" data-cal-act="order" data-start="' + day + '">在该日开始投放</button>' +
+      '<button class="btn" data-cal-act="schedule">进入智能排期</button>' +
+      '</div></div>';
+  }
+
+  function statusText(s) {
+    return { active: '投放中', pending: '待上线', waiting: '排队中', ended: '已结束' }[s] || s;
+  }
+
+  function mount() {
+    var root = document.getElementById('view');
+    if (!root) return;
+
+    root.querySelectorAll('[data-cal]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-cal');
+        if (k === 'prev') st.month = U.addMonths(st.month, -1);
+        if (k === 'next') st.month = U.addMonths(st.month, 1);
+        if (k === 'today') { st.month = U.startOfMonth(U.today()); st.day = U.today(); }
+        APP.render();
+      });
+    });
+
+    var sel = document.getElementById('cal-slot');
+    if (sel) sel.addEventListener('change', function () { st.slotId = sel.value; APP.render(); });
+
+    root.querySelectorAll('[data-cal-day]').forEach(function (c) {
+      c.addEventListener('click', function () {
+        st.day = c.getAttribute('data-cal-day');
+        if (U.startOfMonth(st.day) !== st.month) st.month = U.startOfMonth(st.day);
+        APP.render();
+      });
+    });
+
+    root.querySelectorAll('[data-cal-act]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-cal-act');
+        if (k === 'order') {
+          APP.openOrder({ slotId: st.slotId, start: b.getAttribute('data-start'), days: 15 });
+        } else if (k === 'schedule') {
+          APP.go('#/schedule?slot=' + st.slotId + '&start=' + st.day + '&days=15');
+        } else if (k === 'alt') {
+          APP.go('#/schedule?slot=' + st.slotId + '&start=' + st.day + '&days=15');
+        }
+      });
+    });
+  }
+
+  function setSlot(id, day) {
+    if (id) st.slotId = id;
+    if (day) { st.day = day; st.month = U.startOfMonth(day); }
+  }
+
+  return { view: view, mount: mount, setSlot: setSlot };
+})();
+/* ============================================================
+ *  monitor.js —— 投放监控
+ *  实时监视：投放中任务的进度 / 曝光估算 / 到期提醒 / 异常告警，
+ *  支持开启-关闭自动刷新与刷新频率切换（3s / 5s / 10s）。
+ * ============================================================ */
+window.MON = (function () {
+  var timer = null;
+  var freq = 5000;
+  var lastRefresh = '';
+  var beats = [];
+  var exposure = {};
+
+  function statusText(s) {
+    return { active: '投放中', pending: '待上线', waiting: '排队中', ended: '已结束' }[s] || s;
+  }
+
+  function expOf(o) {
+    var slot = DB.slot(o.slotId);
+    var daily = slot ? slot.daily : 5000;
+    var elapsed = Math.max(0, Math.min(U.diffDays(o.start, U.today()) + 1, U.diffDays(o.start, o.end) + 1));
+    var base = Math.round(daily * elapsed * 0.82);
+    if (exposure[o.id] === undefined) exposure[o.id] = base;
+    return exposure[o.id];
+  }
+
+  function running() {
+    return DB.orders.filter(function (o) { return o.status === 'active'; })
+      .sort(function (a, b) { return a.end < b.end ? -1 : 1; });
+  }
+  function upcoming() {
+    return DB.orders.filter(function (o) { return o.status === 'pending'; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+  }
+
+  function stats() {
+    var t = U.today();
+    var run = running();
+    var soon = run.filter(function (o) { return U.diffDays(t, o.end) <= 3; });
+    return {
+      running: run.length,
+      upcoming: upcoming().length,
+      soon: soon.length,
+      alerts: SCH.alerts().length
+    };
+  }
+
+  function taskRow(o) {
+    var slot = DB.slot(o.slotId);
+    var total = U.diffDays(o.start, o.end) + 1;
+    var done = Math.max(0, Math.min(total, U.diffDays(o.start, U.today()) + 1));
+    var p = U.pct(done, total);
+    var left = U.diffDays(U.today(), o.end);
+    var leftTxt = left < 0 ? '已过期 ' + Math.abs(left) + ' 天' : '剩余 ' + (left + 1) + ' 天';
+    return '<div class="li-row">' +
+      '<div style="flex:1;min-width:0">' +
+      '<div class="t">《' + U.esc(o.adTitle) + '》 ' +
+      (left < 0 ? '<span class="badge danger">超期</span>' : left <= 3 ? '<span class="badge warn">临期</span>' : '<span class="badge ok">正常</span>') +
+      '</div>' +
+      '<div class="d">' + U.esc(slot ? slot.name : o.slotId) + ' · ' + U.esc(o.client) + ' · ' +
+      o.start + ' → ' + o.end + '</div>' +
+      '<div class="gantt" style="height:8px;margin-top:7px"><div class="seg-mine" style="left:0;width:' + p + '%"></div></div>' +
+      '<div class="d" style="margin-top:4px">进度 ' + done + '/' + total + ' 天（' + p + '%）· 估算曝光 ' +
+      '<b data-exposure="' + o.id + '">' + expOf(o).toLocaleString('zh-CN') + '</b> 次</div>' +
+      '</div>' +
+      '<div class="right" style="flex:0 0 auto">' +
+      '<div class="badge ' + (left < 0 ? 'danger' : left <= 3 ? 'warn' : 'primary') + '">' + leftTxt + '</div>' +
+      '<div style="margin-top:7px;display:flex;gap:5px">' +
+      '<button class="btn sm" data-mon="extend" data-order="' + o.id + '">续投</button>' +
+      '<button class="btn sm danger" data-mon="end" data-order="' + o.id + '">下架</button>' +
+      '</div></div></div>';
+  }
+
+  function alertRow(a) {
+    var cls = a.level === 'error' ? 'danger' : a.level === 'warn' ? 'warn' : 'info';
+    return '<div class="li-row">' +
+      '<div style="flex:1;min-width:0"><div class="t">' +
+      '<span class="badge ' + cls + '">' + U.esc(a.title) + '</span></div>' +
+      '<div class="d" style="line-height:1.6">' + U.esc(a.text) + '</div></div>' +
+      '<div class="right">' +
+      (a.code === 'ENDING' || a.code === 'EXPIRED'
+        ? '<button class="btn sm primary" data-mon="handle" data-code="' + a.code + '" data-order="' + (a.orderId || '') + '" data-slot="' + (a.slotId || '') + '">处理</button>'
+        : a.code === 'IDLE'
+          ? '<button class="btn sm" data-mon="idle" data-slot="' + a.slotId + '">去排期</button>'
+          : '') +
+      '</div></div>';
+  }
+
+  function view() {
+    var s = stats();
+    var alerts = SCH.alerts();
+    var logs = beats.concat(DB.logs).slice(0, 24);
+
+    var html = [];
+    html.push('<div class="page-hd"><h2>投放监控</h2>' +
+      '<p>实时跟踪投放进度、曝光估算与异常告警</p><div class="sp">' +
+      '<span class="muted" style="font-size:12px;color:#64748b">' +
+      '<span class="pulse" id="mon-pulse" style="' + (timer ? '' : 'background:#94a3b8;animation:none') + '"></span>' +
+      '<span id="mon-state">' + (timer ? '监视中' : '已暂停') + '</span> · 最后刷新 <b id="mon-last">' + (lastRefresh || '—') + '</b></span>' +
+      '<select class="btn" id="mon-freq" style="padding:5px 8px">' +
+      '<option value="3000"' + (freq === 3000 ? ' selected' : '') + '>3 秒</option>' +
+      '<option value="5000"' + (freq === 5000 ? ' selected' : '') + '>5 秒</option>' +
+      '<option value="10000"' + (freq === 10000 ? ' selected' : '') + '>10 秒</option>' +
+      '</select>' +
+      '<button class="btn ' + (timer ? '' : 'primary') + ' sm" id="mon-toggle">' + (timer ? '暂停监视' : '开启监视') + '</button>' +
+      '</div></div>');
+
+    html.push('<div class="grid g4" style="margin-bottom:14px">' +
+      kpi('投放中', s.running, '个广告位正在展示', '◉', 'var(--primary)') +
+      kpi('待上线', s.upcoming, '已排期待开始', '◷', 'var(--info)') +
+      kpi('72 小时内到期', s.soon, '建议提前续投', '!', 'var(--warn)') +
+      kpi('告警', s.alerts, '含过期与空置', '⚠', 'var(--danger)') +
+      '</div>');
+
+    html.push('<div class="grid g-2-1">');
+
+    html.push('<div class="card"><div class="card-hd"><h3>正在投放</h3>' +
+      '<span class="hint">按到期时间排序</span>' +
+      '<div class="sp"><span class="badge gray">共 ' + running().length + ' 条</span></div></div>' +
+      '<div class="card-bd tight" id="mon-tasks">' +
+      (running().length ? running().map(taskRow).join('') : '<div class="empty"><span class="big">◎</span>暂无正在投放的广告</div>') +
+      '</div></div>');
+
+    html.push('<div style="display:flex;flex-direction:column;gap:14px">' +
+      '<div class="card"><div class="card-hd"><h3>异常告警</h3>' +
+      '<div class="sp"><span class="badge ' + (alerts.length ? 'danger' : 'ok') + '">' + alerts.length + ' 条</span></div></div>' +
+      '<div class="card-bd tight" style="max-height:320px;overflow:auto">' +
+      (alerts.length ? alerts.slice(0, 8).map(alertRow).join('') : '<div class="empty">一切正常</div>') +
+      '</div></div>' +
+      '<div class="card"><div class="card-hd"><h3>事件日志</h3><span class="hint">系统与人工操作记录</span></div>' +
+      '<div class="card-bd"><div class="log-list" id="mon-logs">' + logs.map(function (l) {
+        var lv = l.level === 'error' ? 'error' : l.level === 'warn' ? 'warn' : 'info';
+        return '<div class="li"><span class="tm">' + U.esc(l.time) + '</span>' +
+          '<span class="lv ' + lv + '">' + (lv === 'error' ? '异常' : lv === 'warn' ? '提醒' : '信息') + '</span>' +
+          '<span class="tx">' + U.esc(l.text) + '</span></div>';
+      }).join('') + '</div></div></div>' +
+      '</div>');
+
+    html.push('</div>');
+    return html.join('');
+  }
+
+  function kpi(label, val, sub, ico, color) {
+    return '<div class="card kpi"><div class="k-top"><span class="k-ico" style="color:' + color + '">' + ico + '</span>' + label + '</div>' +
+      '<div class="k-val">' + val + '<small>条</small></div><div class="k-sub">' + sub + '</div></div>';
+  }
+
+  function tick() {
+    lastRefresh = U.nowTime();
+    var run = running();
+    run.forEach(function (o) {
+      var slot = DB.slot(o.slotId);
+      var add = Math.round((slot ? slot.daily : 5000) * (0.02 + Math.random() * 0.03));
+      exposure[o.id] = (exposure[o.id] || expOf(o)) + add;
+      var el = document.querySelector('[data-exposure="' + o.id + '"]');
+      if (el) el.textContent = exposure[o.id].toLocaleString('zh-CN');
+    });
+    var last = document.getElementById('mon-last');
+    if (last) last.textContent = lastRefresh;
+
+    if (beats.length < 30) {
+      beats.unshift({ time: U.nowStamp(), level: 'info', text: '采集心跳正常 · 在投 ' + run.length + ' 条 · 告警 ' + SCH.alerts().length + ' 条' });
+    }
+    APP.render();
+  }
+
+  function start() {
+    stop();
+    timer = setInterval(tick, freq);
+    APP.render();
+  }
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function setFreq(v) {
+    freq = Number(v);
+    if (timer) start();
+  }
+  function isRunning() { return !!timer; }
+
+  function mount() {
+    var root = document.getElementById('view');
+    if (!root) return;
+
+    var tog = document.getElementById('mon-toggle');
+    if (tog) tog.addEventListener('click', function () { timer ? (stop(), APP.render()) : start(); });
+
+    var sel = document.getElementById('mon-freq');
+    if (sel) sel.addEventListener('change', function () { setFreq(sel.value); });
+
+    root.querySelectorAll('[data-mon]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var act = b.getAttribute('data-mon');
+        var oid = b.getAttribute('data-order');
+        if (act === 'extend') {
+          var o = DB.orders.find(function (x) { return x.id === oid; });
+          if (!o) return;
+          APP.openOrder({ slotId: o.slotId, start: U.addDays(o.end, 1), days: U.diffDays(o.start, o.end) + 1, title: o.adTitle, client: o.client });
+        } else if (act === 'end') {
+          DB.patchOrder(oid, { status: 'ended' });
+          DB.log('warn', '人工下架投放单 ' + oid);
+          APP.toast('已下架该投放单', 'ok');
+          APP.render();
+        } else if (act === 'handle') {
+          var code = b.getAttribute('data-code');
+          if (code === 'EXPIRED') {
+            DB.patchOrder(oid, { status: 'ended' });
+            DB.log('warn', '过期投放单 ' + oid + ' 已自动下架');
+            APP.toast('已结束过期投放单', 'ok');
+            APP.render();
+          } else {
+            var ord = DB.orders.find(function (x) { return x.id === oid; });
+            if (ord) APP.openOrder({ slotId: ord.slotId, start: U.addDays(ord.end, 1), days: 15, title: ord.adTitle, client: ord.client });
+          }
+        } else if (act === 'idle') {
+          APP.go('#/schedule?slot=' + b.getAttribute('data-slot'));
+        }
+      });
+    });
+
+    if (!timer) start();
+  }
+
+  return { view: view, mount: mount, start: start, stop: stop, isRunning: isRunning, stats: stats };
+})();
+/* ============================================================
+ *  plan.js —— 智能投放方案（输入主题 / 预算 / 日期 → 自动出组合）
+ *
+ *  与 schedule.js 的分工：
+ *    schedule.js 回答"这个广告位这段时间能不能投"（单点位决策）
+ *    plan.js     回答"这些钱、这段时间，该投哪些点位、各投几天"（组合决策）
+ *
+ *  算法三段式：
+ *    1) 候选生成：逐个广告位用 SCH.evaluate 检查档期，被占用就顺延到释放日
+ *    2) 打分排序：曝光效率（曝光/元）+ 行业与主题匹配加权 + 点位类型加权
+ *    3) 预算分配：每个点位先给 3 天保底，再把剩余预算按"分高者优先"逐天加满
+ * ============================================================ */
+window.PLAN = (function () {
+  'use strict';
+
+  /* ---------- 行业知识库：决定"主题"往哪儿加权 ---------- */
+  var INDUSTRY = {
+    '教育培训': { boost: 0.20, label: '学生 / 家长',
+      words: ['学生', '学校', '大学', '学院', '培训', '招生', '考试', '课程', '留学', '考研', '开学'],
+      stations: ['湖州学院', '市图书馆'], routes: ['L12', 'L3'] },
+    '餐饮美食': { boost: 0.18, label: '商圈客流',
+      words: ['奶茶', '咖啡', '火锅', '餐饮', '美食', '烘焙', '小吃', '外卖', '新店', '开业'],
+      stations: ['人民广场', '浙北大厦', '东部新城万达', '银泰城'], routes: ['L12', 'L29'] },
+    '汽车出行': { boost: 0.18, label: '购车人群',
+      words: ['汽车', '试驾', '4S', '新能源', '电动', '车展', '出行'],
+      stations: ['汽车总站', '湖州火车站'], routes: ['L3', 'M1'] },
+    '数码家电': { boost: 0.15, label: '家庭采购',
+      words: ['家电', '数码', '手机', '电脑', '空调', '冰箱', '电器', '双十一'],
+      stations: ['浙北大厦', '人民广场', '银泰城'], routes: ['L12', 'M1'] },
+    '房产家居': { boost: 0.15, label: '改善型家庭',
+      words: ['楼盘', '房产', '住宅', '家居', '装修', '建材', '购房'],
+      stations: ['东部新城万达', '市民中心', '奥体中心'], routes: ['L12', 'M1'] },
+    '文旅酒店': { boost: 0.20, label: '游客 / 家庭',
+      words: ['旅游', '景区', '酒店', '度假', '温泉', '民宿', '太湖', '亲子'],
+      stations: ['太湖度假区', '太湖路', '湖州火车站'], routes: ['L29', 'L12'] },
+    '医疗健康': { boost: 0.15, label: '社区居民',
+      words: ['医院', '体检', '口腔', '药店', '健康', '医保', '诊所', '养老'],
+      stations: ['市图书馆', '市民中心', '人民广场'], routes: ['L3', 'M1'] },
+    '本地生活': { boost: 0.12, label: '周边家庭',
+      words: ['超市', '商场', '促销', '团购', '洗衣', '维修', '便民'],
+      stations: ['人民广场', '浙北大厦', '东部新城万达'], routes: ['L12', 'L29'] }
+  };
+
+  var STRATEGIES = {
+    balanced: { label: '均衡推荐', desc: '按「曝光效率」排序，兼顾覆盖广度' },
+    max: { label: '曝光最大', desc: '优先高曝光点位，适合打品牌声量' },
+    save: { label: '省钱优先', desc: '优先单价低的点位，把预算摊薄到更长周期' }
+  };
+
+  var line = 'all';          // 线路筛选
+  var form = null;           // 表单状态
+  var last = null;           // 上一次计算结果
+
+  function defaults() {
+    return {
+      theme: '湖州学院 2027 年招生宣传',
+      industry: '教育培训',
+      budget: 50000,
+      start: U.addDays(U.today(), 3),
+      days: 14,
+      strategy: 'balanced',
+      line: 'all'
+    };
+  }
+
+  /* ============================================================
+   *  1. 候选生成
+   * ============================================================ */
+  function candidates(f) {
+    var start = f.start;
+    var end = U.addDays(start, f.days - 1);
+    var rows = [];
+
+    DB.slots.forEach(function (s) {
+      var r = DB.route(s.routeId);
+      if (!r) return;
+      if (f.line === 'bus' && r.type !== 'bus') return;
+      if (f.line === 'metro' && r.type !== 'metro') return;
+
+      var ev = SCH.evaluate(s.id, start, end);
+      if (!ev.ok) return;
+
+      /* 档期被占用 → 顺延到释放日；等太久的直接淘汰 */
+      var realStart = start, wait = 0, shift = '';
+      if (ev.status !== 'free') {
+        if (!ev.earliest) return;            // 一年内排不下
+        realStart = ev.earliest.start;
+        wait = ev.earliest.waitDays;
+        if (wait > 45) return;               // 要等一个半月以上的，不推荐
+        var occ = ev.conflicts.length ? ev.conflicts[ev.conflicts.length - 1] : null;
+        shift = ev.status === 'busy'
+          ? '原档期已满，顺延 ' + wait + ' 天'
+          : '部分冲突，顺延 ' + wait + ' 天';
+        if (occ) shift += '（占用至 ' + occ.order.end + '）';
+      }
+
+      /* 主题 + 行业加权 */
+      var ind = INDUSTRY[f.industry] || {};
+      var boost = 0, reasons = [];
+      if ((ind.stations || []).indexOf(s.station) >= 0) {
+        boost += ind.boost || 0.15;
+        reasons.push('「' + s.station + '」正是该行业的主力场景');
+      }
+      if ((ind.routes || []).indexOf(s.routeId) >= 0) {
+        boost += 0.05;
+        reasons.push(r.name + ' 客群与行业重合');
+      }
+      (ind.words || []).forEach(function (w) {
+        if (f.theme && f.theme.indexOf(w) >= 0) boost += 0.02;
+      });
+
+      var typeReason = s.type === '电子屏' ? '动态屏，可播视频素材'
+        : s.type === '车身广告' ? '流动性强，覆盖沿线全段'
+        : s.type === '站台灯箱' ? '停留时间长，曝光充分'
+        : '近距离触达，性价比高';
+      reasons.push(typeReason);
+
+      var efficiency = s.daily / s.price;                 // 每天每元买到的曝光
+      rows.push({
+        slot: s, route: r, ev: ev,
+        wait: wait, shift: shift,
+        start: realStart,
+        days: f.days,
+        exposure: s.daily * f.days,
+        cost: s.price * f.days,
+        eff: efficiency,
+        score: efficiency * (1 + Math.min(boost, 0.40)),
+        boost: Math.min(boost, 0.40),
+        reasons: reasons.slice(0, 2)
+      });
+    });
+
+    return rows;
+  }
+
+  /* ============================================================
+   *  2. 排序 + 选择（保证站点不重复、线路不过度集中）
+   * ============================================================ */
+  function shortlist(f, rows) {
+    var sorted = rows.slice();
+    if (f.strategy === 'max') {
+      sorted.sort(function (a, b) { return b.exposure - a.exposure; });
+    } else if (f.strategy === 'save') {
+      sorted.sort(function (a, b) {
+        return (a.slot.price - b.slot.price) || (b.eff - a.eff);
+      });
+    } else {
+      sorted.sort(function (a, b) { return b.score - a.score; });
+    }
+
+    var chosen = [], usedStation = {}, usedRoute = {}, MAX = 8;
+
+    sorted.forEach(function (r) {
+      if (chosen.length >= MAX) return;
+      if (f.strategy === 'save' && r.slot.price > f.budget / 6) return;
+      if (usedStation[r.slot.station]) return;              // 同一站点只保留一个
+      var rc = usedRoute[r.slot.routeId] || 0;
+      if (rc >= 2) return;                                 // 每条线路最多 2 个
+      chosen.push(r);
+      usedStation[r.slot.station] = 1;
+      usedRoute[r.slot.routeId] = rc + 1;
+    });
+
+    return chosen;
+  }
+
+  /* ============================================================
+   *  3. 预算分配：先保底 3 天，再按分数逐天加满
+   * ============================================================ */
+  function allocate(f, chosen) {
+    var MIN_DAYS = 3;
+
+    /* 先看保底天数是否付得起，付不起就按价格从低到高裁掉 */
+    var affordable = [], left = f.budget;
+    chosen.slice().sort(function (a, b) { return a.slot.price - b.slot.price; })
+      .forEach(function (c) {
+        if (c.slot.price * MIN_DAYS <= left) {
+          affordable.push(c);
+          left -= c.slot.price * MIN_DAYS;
+        }
+      });
+
+    if (!affordable.length) {
+      var cheapest = chosen.slice().sort(function (a, b) { return a.slot.price - b.slot.price; })[0];
+      return { overBudget: true, cheapest: cheapest, items: [], remaining: f.budget };
+    }
+
+    /* 恢复成原来的排序（分数从高到低），保证展示顺序好看 */
+    affordable.sort(function (a, b) { return chosen.indexOf(a) - chosen.indexOf(b); });
+
+    affordable.forEach(function (c) { c.days = MIN_DAYS; });
+    var spent = affordable.reduce(function (a, c) { return a + c.slot.price * MIN_DAYS; }, 0);
+    var remaining = f.budget - spent;
+
+    /* 逐天加：每次给"分数最高且还加得起"的点位 +1 天 */
+    var guard = 0;
+    while (guard++ < 400) {
+      var best = null;
+      affordable.forEach(function (c) {
+        if (c.days >= f.days) return;
+        if (c.slot.price > remaining) return;
+        if (!best || c.score > best.score) best = c;
+      });
+      if (!best) break;
+      best.days += 1;
+      remaining -= best.slot.price;
+    }
+
+    var items = affordable.map(function (c) {
+      return {
+        slot: c.slot, route: c.route, wait: c.wait, shift: c.shift,
+        start: c.start,
+        end: U.addDays(c.start, c.days - 1),
+        days: c.days,
+        cost: c.slot.price * c.days,
+        exposure: c.slot.daily * c.days,
+        score: c.score, reasons: c.reasons, boost: c.boost,
+        eff: c.eff
+      };
+    });
+
+    return { overBudget: false, items: items, remaining: remaining };
+  }
+
+  /* ============================================================
+   *  4. 主流程
+   * ============================================================ */
+  function build(f) {
+    var rows = candidates(f);
+    if (!rows.length) {
+      return { ok: false, reason: '没有符合条件的广告位，换个线路或放宽档期试试', form: f };
+    }
+    var chosen = shortlist(f, rows);
+    var alloc = allocate(f, chosen);
+
+    if (alloc.overBudget) {
+      return {
+        ok: false, form: f, overBudget: true,
+        cheapest: alloc.cheapest,
+        reason: '预算不足以覆盖最小档期（3 天）。' +
+          (alloc.cheapest ? '最低的单点位「' + alloc.cheapest.slot.name + '」需 ¥' +
+            (alloc.cheapest.slot.price * 3) + ' 才能投 3 天。' : '')
+      };
+    }
+
+    var items = alloc.items;
+    var cost = items.reduce(function (a, x) { return a + x.cost; }, 0);
+    var exposure = items.reduce(function (a, x) { return a + x.exposure; }, 0);
+    var routes = [], stations = 0, shifted = 0, maxWait = 0;
+    items.forEach(function (x) {
+      if (routes.indexOf(x.slot.routeId) < 0) routes.push(x.slot.routeId);
+      stations += 1;
+      if (x.wait > 0) { shifted += 1; maxWait = Math.max(maxWait, x.wait); }
+    });
+
+    var notes = [], risks = [];
+
+    notes.push('按「' + STRATEGIES[f.strategy].label + '」策略排序：' + STRATEGIES[f.strategy].desc + '。');
+    notes.push('从 ' + rows.length + ' 个可投点位中筛出 ' + items.length +
+      ' 个，覆盖 ' + routes.length + ' 条线路 / ' + stations + ' 个站点，站点互不重复。');
+    notes.push('预算 ' + U.money(f.budget) + '，本方案预计花费 ' + U.money(cost) +
+      '（' + U.pct(cost, f.budget) + '%），剩余 ' + U.money(alloc.remaining) + '。');
+
+    var ind = INDUSTRY[f.industry];
+    if (ind) {
+      notes.push('行业「' + f.industry + '」匹配人群：' + ind.label +
+        '，点位优先落在 ' + ind.stations.slice(0, 2).join(' / ') + ' 一带。');
+    }
+    if (shifted) {
+      notes.push(shifted + ' 个点位的原档期已被占用，已自动顺延到释放日，最长等待 ' + maxWait + ' 天。');
+      risks.push('warn:顺延提示|有 ' + shifted + ' 个点位未能按原计划起始日期上线，如需准时上线请改用「排期」页查看替代点位。');
+    }
+    if (alloc.remaining > f.budget * 0.3 && items.length < 8) {
+      risks.push('info:预算还有余量|剩余 ' + U.money(alloc.remaining) +
+        '，可再追加 1 个点位或把现有档期延长，以获得更多曝光。');
+    }
+    if (routes.length < 2) {
+      risks.push('warn:覆盖单一|当前方案集中在 1 条线路，建议补充其他线路以扩大覆盖人群。');
+    }
+    var dayRange = items.map(function (x) { return x.days; });
+    var minD = Math.min.apply(null, dayRange), maxD = Math.max.apply(null, dayRange);
+    if (minD !== maxD) {
+      notes.push('各点位投放天数为 ' + minD + '~' + maxD + ' 天（在预算内按曝光效率动态分配）。');
+    }
+
+    return {
+      ok: true, form: f, items: items, notes: notes, risks: risks,
+      cost: cost, exposure: exposure, remaining: alloc.remaining,
+      routes: routes.length, stations: stations,
+      cpm: exposure ? cost / exposure * 1000 : 0,
+      usage: U.pct(cost, f.budget),
+      candidates: rows.length,
+      themeMatched: items.filter(function (x) { return x.boost > 0.05; }).length
+    };
+  }
+
+  /* ============================================================
+   *  渲染
+   * ============================================================ */
+  function formHTML(f) {
+    var opt = function (v, label, cur) {
+      return '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + label + '</option>';
+    };
+    return '' +
+      '<div class="card"><div class="card-hd"><h3>投放需求</h3>' +
+      '<span class="hint">改任意一项即时重算</span></div><div class="card-bd">' +
+      '<div class="field"><label>投放主题 / 品牌</label>' +
+      '<input id="pl-theme" type="text" value="' + U.esc(f.theme) + '" placeholder="例：湖州学院 2027 年招生宣传">' +
+      '</div>' +
+      '<div class="chips" style="margin:8px 0 14px">' +
+      '<span class="chip" data-ex="湖州学院 2027 年招生宣传|教育培训">招生季</span>' +
+      '<span class="chip" data-ex="茶百道新华路新店开业|餐饮美食">奶茶新店</span>' +
+      '<span class="chip" data-ex="太湖湾温泉冬季亲子游|文旅酒店">温泉度假</span>' +
+      '</div>' +
+      '<div class="row2">' +
+      '<div class="field"><label>行业品类</label><select id="pl-industry">' +
+      Object.keys(INDUSTRY).map(function (k) { return opt(k, k, f.industry); }).join('') +
+      '</select></div>' +
+      '<div class="field"><label>投放策略</label><select id="pl-strategy">' +
+      Object.keys(STRATEGIES).map(function (k) { return opt(k, STRATEGIES[k].label, f.strategy); }).join('') +
+      '</select></div>' +
+      '</div>' +
+      '<div class="row2" style="margin-top:12px">' +
+      '<div class="field"><label>总预算（元）</label>' +
+      '<input id="pl-budget" type="number" min="300" step="500" value="' + f.budget + '"></div>' +
+      '<div class="field"><label>投放天数</label>' +
+      '<input id="pl-days" type="number" min="3" max="60" step="1" value="' + f.days + '"></div>' +
+      '</div>' +
+      '<div class="row2" style="margin-top:12px">' +
+      '<div class="field"><label>开始日期</label>' +
+      '<input id="pl-start" type="date" value="' + f.start + '"></div>' +
+      '<div class="field"><label>线路范围</label><select id="pl-line">' +
+      opt('all', '全部线路', f.line) + opt('bus', '只看公交', f.line) + opt('metro', '只看地铁', f.line) +
+      '</select></div>' +
+      '</div>' +
+      '<div style="margin-top:16px;display:flex;gap:8px">' +
+      '<button class="btn primary" id="pl-run" style="flex:1">生成投放方案</button>' +
+      '<button class="btn" id="pl-reset">恢复示例</button>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:10px;font-size:11.5px;color:var(--muted)">' +
+      '方案会自动检查每个点位的占用情况：已被占用的会顺延到释放日，等待超过 45 天的不推荐。</div>' +
+      '</div></div>';
+  }
+
+  function kpi(title, value, unit, sub, ico, color) {
+    return '<div class="card kpi"><div class="k-top"><span class="k-ico" style="background:' +
+      color + '1a;color:' + color + '">' + ico + '</span>' + title + '</div>' +
+      '<div class="k-val">' + value + (unit ? '<small>' + unit + '</small>' : '') + '</div>' +
+      '<div class="k-sub">' + sub + '</div></div>';
+  }
+
+  function resultHTML(res) {
+    if (!res) return '<div class="card"><div class="card-bd"><div class="empty">' +
+      '<span class="big">◈</span>填写左侧需求，点「生成投放方案」</div></div></div>';
+
+    if (!res.ok) {
+      var msg = res.reason;
+      var extra = res.cheapest
+        ? '<div style="margin-top:8px">建议：把预算提高到 ' + U.money(res.cheapest.slot.price * 3) +
+          ' 以上，或把投放天数降到 3 天。</div>'
+        : '';
+      return '<div class="card"><div class="card-bd"><div class="note danger">' +
+        '<span class="ico">!</span><div>' + U.esc(msg) + extra + '</div></div></div></div>';
+    }
+
+    var h = [];
+    h.push('<div class="grid g4" style="margin-bottom:14px">' +
+      kpi('预计花费', U.money(res.cost), '', '预算使用率 ' + res.usage + '%', '¥', '#2563eb') +
+      kpi('预计总曝光', (res.exposure / 10000).toFixed(1) + ' 万', '人次', '千次曝光成本 ¥' + res.cpm.toFixed(1), '◉', '#0d9488') +
+      kpi('覆盖线路', res.routes + ' 条', '', res.stations + ' 个站点组合', '⌘', '#d97706') +
+      kpi('预算结余', U.money(res.remaining), '', res.remaining > 0 ? '可用于追加或延期' : '已用满', '◷', '#7c3aed') +
+      '</div>');
+
+    /* 组合明细 */
+    h.push('<div class="card" style="margin-bottom:14px"><div class="card-hd">' +
+      '<h3>推荐组合</h3><div class="sp"><span class="badge primary">' + STRATEGIES[res.form.strategy].label +
+      '</span><span class="badge gray">' + res.items.length + ' 个点位</span></div></div>' +
+      '<div class="card-bd tight"><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      '<th>广告位</th><th>线路 · 站点</th><th>建议档期</th><th class="num">天数</th>' +
+      '<th class="num">单价</th><th class="num">小计</th><th class="num">预计曝光</th><th>推荐理由</th><th></th>' +
+      '</tr></thead><tbody>');
+
+    res.items.forEach(function (x, i) {
+      h.push('<tr>' +
+        '<td><b>' + U.esc(x.slot.name) + '</b><div class="sub">' + U.esc(x.slot.type) + ' · ' + U.esc(x.slot.size) + '</div></td>' +
+        '<td>' + U.esc(x.route.name) + '<div class="sub">' + U.esc(x.slot.station) + '</div></td>' +
+        '<td>' + x.start + ' ~ ' + x.end +
+        (x.wait > 0 ? '<div class="sub" style="color:var(--warn)">顺延 ' + x.wait + ' 天</div>' : '') + '</td>' +
+        '<td class="num">' + x.days + '</td>' +
+        '<td class="num">' + U.money(x.slot.price) + '</td>' +
+        '<td class="num"><b>' + U.money(x.cost) + '</b></td>' +
+        '<td class="num">' + (x.exposure / 10000).toFixed(1) + ' 万</td>' +
+        '<td style="max-width:220px"><span class="sub" style="color:#475569">' + U.esc(x.reasons[0] || '') + '</span>' +
+        (x.boost > 0.05 ? ' <span class="badge ok" style="transform:scale(.9)">主题匹配</span>' : '') + '</td>' +
+        '<td><button class="btn sm" data-go="#/schedule?slot=' + x.slot.id + '&days=' + x.days + '">看档期</button></td>' +
+        '</tr>');
+    });
+
+    h.push('</tbody></table></div></div></div>');
+
+    /* 决策说明 + 风险 */
+    h.push('<div class="grid g2" style="margin-bottom:14px">');
+    h.push('<div class="card"><div class="card-hd"><h3>决策依据</h3><span class="hint">算法怎么算出这份方案</span></div><div class="card-bd">');
+    res.notes.forEach(function (n, i) {
+      h.push('<div class="li-row"><div><div class="d" style="font-size:12px;line-height:1.7">' +
+        (i + 1) + '. ' + U.esc(n) + '</div></div></div>');
+    });
+    h.push('</div></div>');
+
+    h.push('<div class="card"><div class="card-hd"><h3>风险与建议</h3></div><div class="card-bd">');
+    if (!res.risks.length) {
+      h.push('<div class="note ok"><span class="ico">✓</span><div>档期、预算、覆盖范围均正常，可直接生成投放单。</div></div>');
+    } else {
+      res.risks.forEach(function (r) {
+        var parts = r.split('|');
+        var kind = parts[0].split(':')[0];
+        var title = parts[0].split(':')[1];
+        h.push('<div class="note ' + (kind === 'warn' ? 'warn' : 'info') + '" style="margin-bottom:8px">' +
+          '<span class="ico">' + (kind === 'warn' ? '!' : 'i') + '</span><div><b>' + U.esc(title) + '</b><br>' +
+          U.esc(parts[1] || '') + '</div></div>');
+      });
+    }
+    h.push('</div></div></div>');
+
+    /* 操作 */
+    h.push('<div class="card"><div class="card-bd" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
+      '<button class="btn primary" data-act="apply-plan">一键生成 ' + res.items.length + ' 条投放单</button>' +
+      '<button class="btn" data-act="copy-plan">复制方案文本</button>' +
+      '<button class="btn" data-act="goto-orders">去投放单管理</button>' +
+      '<span class="hint" style="margin-left:auto">生成后可在「投放单」里继续改期 / 续投 / 下架</span>' +
+      '</div></div>');
+
+    return h.join('');
+  }
+
+  function view() {
+    if (!form) form = defaults();
+    if (!last) last = build(form);
+
+    return '<div class="page-hd"><h2>智能投放方案</h2>' +
+      '<p>输入主题、预算、日期，系统自动排出点位组合、天数与花费</p>' +
+      '<div class="sp"><button class="btn sm" data-go="#/schedule">手动排期</button>' +
+      '<button class="btn sm primary" data-go="#/map">看资源分布</button></div></div>' +
+      '<div class="grid g-1-2">' +
+      '<div id="pl-form">' + formHTML(form) + '</div>' +
+      '<div id="pl-result">' + resultHTML(last) + '</div>' +
+      '</div>';
+  }
+
+  /* ============================================================
+   *  事件
+   * ============================================================ */
+  function syncForm() {
+    var f = form;
+    f.theme = document.getElementById('pl-theme').value;
+    f.industry = document.getElementById('pl-industry').value;
+    f.strategy = document.getElementById('pl-strategy').value;
+    f.budget = Math.max(300, Number(document.getElementById('pl-budget').value) || 300);
+    f.days = Math.min(60, Math.max(3, Number(document.getElementById('pl-days').value) || 14));
+    f.start = document.getElementById('pl-start').value || U.addDays(U.today(), 3);
+    f.line = document.getElementById('pl-line').value;
+  }
+
+  function recompute() {
+    var box = document.getElementById('pl-result');
+    if (!box) return;
+    last = build(form);
+    box.innerHTML = resultHTML(last);
+  }
+
+  function planText() {
+    var r = last;
+    if (!r || !r.ok) return '';
+    var L = [];
+    L.push('【广告投放方案】' + (r.form.theme || '未命名'));
+    L.push('行业：' + r.form.industry + '　策略：' + STRATEGIES[r.form.strategy].label);
+    L.push('周期：' + r.form.start + ' 起 ' + r.form.days + ' 天　预算：' + U.money(r.form.budget));
+    L.push('');
+    L.push('点位组合：');
+    r.items.forEach(function (x, i) {
+      L.push('  ' + (i + 1) + '. ' + x.slot.name + '（' + x.route.name + ' · ' + x.slot.station + '）');
+      L.push('     ' + x.start + ' ~ ' + x.end + '　' + x.days + ' 天　' + U.money(x.cost) +
+        '　预计曝光 ' + (x.exposure / 10000).toFixed(1) + ' 万');
+    });
+    L.push('');
+    L.push('合计：' + U.money(r.cost) + '（预算使用率 ' + r.usage + '%），预计总曝光 ' +
+      (r.exposure / 10000).toFixed(1) + ' 万人次，千次曝光成本 ¥' + r.cpm.toFixed(1));
+    return L.join('\n');
+  }
+
+  function copyText(text) {
+    var done = function () { APP.toast('方案文本已复制，可直接粘贴到文档里', 'ok'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        done();
+      } catch (e2) {
+        APP.toast('复制失败，请手动选择文本', 'err');
+      }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function apply() {
+    var r = last;
+    if (!r || !r.ok) { APP.toast('请先生成方案', 'err'); return; }
+    var t = U.today();
+    var ids = [];
+    r.items.forEach(function (x) {
+      var id = U.uid('O');
+      DB.addOrder({
+        id: id,
+        slotId: x.slot.id,
+        adTitle: r.form.theme || '智能方案投放',
+        client: r.form.industry + '客户',
+        start: x.start,
+        end: x.end,
+        budget: x.cost,
+        status: x.start <= t ? 'active' : 'pending',
+        createdAt: t,
+        source: 'plan'
+      });
+      ids.push(id);
+    });
+    DB.log('info', '智能方案生成 ' + ids.length + ' 条投放单：' + (r.form.theme || '未命名') +
+      '（' + U.money(r.cost) + '）');
+    APP.toast('已生成 ' + ids.length + ' 条投放单', 'ok');
+    APP.go('#/orders');
+  }
+
+  function mount() {
+    if (!form) form = defaults();
+
+    var run = document.getElementById('pl-run');
+    var reset = document.getElementById('pl-reset');
+
+    if (run) run.addEventListener('click', function () { syncForm(); recompute(); });
+
+    if (reset) reset.addEventListener('click', function () {
+      form = defaults();
+      last = null;
+      APP.render();
+      APP.toast('已恢复示例参数', 'ok');
+    });
+
+    /* 输入即算：只重绘右侧结果，表单本身不动，输入框不会失焦 */
+    ['pl-theme', 'pl-industry', 'pl-strategy', 'pl-budget', 'pl-days', 'pl-start', 'pl-line']
+      .forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', function () { syncForm(); recompute(); });
+        if (el.tagName === 'INPUT' && el.type !== 'date') {
+          el.addEventListener('input', function () { syncForm(); recompute(); });
+        }
+      });
+
+    /* 示例主题 */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ex]'), function (chip) {
+      chip.addEventListener('click', function () {
+        var parts = chip.getAttribute('data-ex').split('|');
+        form.theme = parts[0];
+        form.industry = parts[1];
+        var ti = document.getElementById('pl-theme');
+        var si = document.getElementById('pl-industry');
+        if (ti) ti.value = parts[0];
+        if (si) si.value = parts[1];
+        recompute();
+      });
+    });
+
+    /* 结果区按钮 */
+    var box = document.getElementById('pl-result');
+    if (box) {
+      box.addEventListener('click', function (e) {
+        var go2 = e.target.closest('[data-go]');
+        if (go2) { APP.go(go2.getAttribute('data-go')); return; }
+
+        var ap = e.target.closest('[data-act="apply-plan"]');
+        if (ap) { apply(); return; }
+
+        var cp = e.target.closest('[data-act="copy-plan"]');
+        if (cp) { copyText(planText()); return; }
+
+        var go3 = e.target.closest('[data-act="goto-orders"]');
+        if (go3) { APP.go('#/orders'); return; }
+      });
+    }
+  }
+
+  return { view: view, mount: mount, build: build, get state() { return { form: form, last: last }; } };
+})();
+/* ============================================================
+ *  i18n.js —— 界面中英文对照表
+ *
+ *  做法很朴素：页面渲染完后，把文本节点里"整句等于左侧词条"的内容换成英文。
+ *  这样不用改每一个模板，代价是：动态拼出来的句子（比如"还需 12 天"）不会被翻译。
+ *
+ *  想加词条：直接在 DICT 里加一行 '中文': 'English' 即可。
+ *  注意 key 必须与页面上显示的**完整文字**一致（中间不要多空格）。
+ * ============================================================ */
+window.I18N = (function () {
+  'use strict';
+
+  var DICT = {
+    /* 导航与页面标题 */
+    '数据概览': 'Dashboard',
+    '智能方案': 'Smart Plan',
+    '广告位地图': 'Ad Slot Map',
+    '智能排期': 'Scheduling',
+    '排期日历': 'Calendar',
+    '投放监控': 'Monitoring',
+    '投放单管理': 'Orders',
+    '自定义站点': 'Customize',
+
+    /* 通用按钮 */
+    '查看地图': 'Map',
+    '开始排期': 'Start',
+    '手动排期': 'Manual',
+    '看资源分布': 'Resources',
+    '查询档期': 'Check',
+    '立即投放这段档期': 'Book this window',
+    '在日历中查看': 'View in calendar',
+    '选用': 'Use',
+    '续投': 'Renew',
+    '下架': 'Take down',
+    '删除': 'Delete',
+    '取消': 'Cancel',
+    '看档期': 'Check',
+    '新建投放': 'New order',
+    '重置数据': 'Reset data',
+    '进入监控': 'Open monitor',
+    '去排期': 'Schedule',
+    '生成投放方案': 'Generate plan',
+    '恢复示例': 'Reset sample',
+    '复制方案文本': 'Copy plan',
+    '去投放单管理': 'Go to orders',
+    '去投放单管理 ': 'Go to orders',
+
+    /* 指标卡 */
+    '广告位总数': 'Ad slots',
+    '当前空闲': 'Available',
+    '占用 / 预定': 'Occupied',
+    '即时投放平均等待': 'Avg. wait',
+    '预计花费': 'Est. cost',
+    '预计总曝光': 'Est. reach',
+    '覆盖线路': 'Routes',
+    '预算结余': 'Remaining',
+    '利用率': 'Utilization',
+    '空闲天数': 'Idle days',
+
+    /* 状态 */
+    '投放中': 'Running',
+    '待上线': 'Scheduled',
+    '排队中': 'Queued',
+    '已结束': 'Ended',
+    '空闲': 'Free',
+    '占用中': 'Occupied',
+    '已预定': 'Booked',
+    '档期可用': 'Available',
+    '部分冲突': 'Partial',
+    '档期已满': 'Full',
+
+    /* 区块标题 */
+    '广告位分布': 'Slot distribution',
+    '即将释放': 'Releasing soon',
+    '今日提醒': 'Today alerts',
+    '推荐组合': 'Recommended mix',
+    '决策依据': 'Why this plan',
+    '风险与建议': 'Risks & tips',
+    '投放需求': 'Campaign brief',
+    '占用明细': 'Occupancy',
+    '事件日志': 'Event log',
+    '投放任务': 'Running tasks',
+    '空闲窗口': 'Free windows',
+    '广告位明细': 'Slot details',
+
+    /* 表头 */
+    '广告位': 'Slot',
+    '线路 · 站点': 'Route · Station',
+    '建议档期': 'Suggested window',
+    '天数': 'Days',
+    '单价': 'Price',
+    '小计': 'Subtotal',
+    '预计曝光': 'Est. reach',
+    '推荐理由': 'Why',
+    '状态': 'Status',
+    '操作': 'Actions',
+    '广告主': 'Advertiser',
+    '档期': 'Window',
+    '金额': 'Amount',
+
+    /* 广告位类型 */
+    '站台灯箱': 'Lightbox',
+    '候车亭': 'Shelter',
+    '车身广告': 'Bus wrap',
+    '电子屏': 'LED screen',
+
+    /* 空状态与提示 */
+    '全部广告位当前空闲': 'All slots are free',
+    '暂无异常，排期运行正常': 'No alerts, all good',
+    '暂无数据': 'No data',
+    '在地图上选择站点，查看该站广告位': 'Pick a station on the map'
+  };
+
+  function translate(root) {
+    if (!root || !window.CFG || CFG.value.lang !== 'en') return;
+    if (!document.createTreeWalker) return;
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+
+    nodes.forEach(function (node) {
+      var raw = node.nodeValue;
+      var key = raw.trim();
+      if (!key) return;
+      var hit = DICT[key];
+      if (hit) node.nodeValue = raw.replace(key, hit);
+    });
+  }
+
+  return { translate: translate, DICT: DICT };
+})();
+/* ============================================================
+ *  custom.js —— 「自定义」页：把 config.js 里的配置变成可视化开关
+ *
+ *  所有控件都直接改 CFG，改完立刻生效（不需要刷新）。
+ *  想加一个可调项：① 在 config.js 的 DEF 里加字段
+ *                 ② 在这里加一个控件，data-cfg 指向那个字段名
+ * ============================================================ */
+window.CUSTOM = (function () {
+  'use strict';
+
+  var SWATCHES = ['#2563eb', '#0d9488', '#7c3aed', '#d97706', '#dc2626', '#0f172a'];
+
+  function seg(name, cur, options) {
+    return '<div class="seg">' + options.map(function (o) {
+      return '<button class="seg-btn' + (cur === o.v ? ' on' : '') +
+        '" data-cfg="' + name + '" data-val="' + o.v + '">' + o.t + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function view() {
+    var c = CFG.value;
+    /* 没在面板里改过时，当前值以 theme.css 为准 */
+    var cs = getComputedStyle(document.documentElement);
+    var curPrimary = (c.primary || cs.getPropertyValue('--primary').trim() || '#2563eb').toLowerCase();
+    var curRadius = c.radius || parseInt(cs.getPropertyValue('--radius'), 10) || 14;
+    var curFont = Math.round((c.fontScale || 1) * 100);
+    var h = [];
+
+    h.push('<div class="page-hd"><h2>自定义站点</h2>' +
+      '<p>所有改动即时生效，自动保存在本机浏览器；刷新不会丢</p>' +
+      '<div class="sp"><button class="btn sm" data-go="#/dashboard">回到概览</button>' +
+      '<button class="btn sm primary" id="cf-reset">恢复默认</button></div></div>');
+
+    h.push('<div class="grid g2">');
+
+    /* ---- 外观 ---- */
+    h.push('<div class="card"><div class="card-hd"><h3>外观</h3><span class="hint">颜色与尺寸</span></div>' +
+      '<div class="card-bd">' +
+      '<div class="field"><label>主色调</label><div class="swatches">' +
+      SWATCHES.map(function (col) {
+        return '<span class="sw' + (curPrimary === col ? ' on' : '') +
+          '" data-cfg="primary" data-val="' + col + '" style="background:' + col + '"></span>';
+      }).join('') +
+      '<input type="color" id="cf-color" value="' + curPrimary + '">' +
+      '</div></div>' +
+      '<div class="field" style="margin-top:14px"><label>卡片圆角：<b id="cf-radius-v">' + curRadius + ' px</b></label>' +
+      '<input type="range" id="cf-radius" min="0" max="24" step="2" value="' + curRadius + '"></div>' +
+      '<div class="field" style="margin-top:14px"><label>全局字号：<b id="cf-font-v">' + curFont + '%</b></label>' +
+      '<input type="range" id="cf-font" min="85" max="125" step="5" value="' + curFont + '"></div>' +
+      '</div></div>');
+
+    /* ---- 布局 ---- */
+    h.push('<div class="card"><div class="card-hd"><h3>布局</h3><span class="hint">行列疏密与侧边栏</span></div>' +
+      '<div class="card-bd">' +
+      '<div class="field"><label>内容密度</label>' +
+      seg('density', c.density, [{ v: 'compact', t: '紧凑' }, { v: 'normal', t: '常规' }, { v: 'loose', t: '宽松' }]) +
+      '</div>' +
+      '<div class="field" style="margin-top:14px"><label>内容宽度</label>' +
+      seg('width', c.width, [{ v: 'wide', t: '宽屏' }, { v: 'normal', t: '标准' }, { v: 'narrow', t: '窄屏' }]) +
+      '</div>' +
+      '<div class="field" style="margin-top:14px"><label>侧边栏</label>' +
+      seg('side', c.side, [{ v: 'show', t: '显示' }, { v: 'wide', t: '加宽' }, { v: 'hide', t: '隐藏' }]) +
+      '</div>' +
+      '<div class="note info" style="margin-top:14px"><span class="ico">i</span>' +
+      '<div>隐藏侧边栏后，可以用手机底部导航或浏览器地址栏的 <code>#/dashboard</code> 切换页面。</div></div>' +
+      '</div></div>');
+
+    /* ---- 语言 ---- */
+    h.push('<div class="card"><div class="card-hd"><h3>语言</h3><span class="hint">界面框架中英切换</span></div>' +
+      '<div class="card-bd">' +
+      '<div class="field"><label>界面语言</label>' +
+      seg('lang', c.lang, [{ v: 'zh', t: '中文' }, { v: 'en', t: 'English' }]) +
+      '</div>' +
+      '<div class="note warn" style="margin-top:14px"><span class="ico">!</span>' +
+      '<div>英文模式是把「i18n.js 对照表」里的词条替换成英文，动态句子（如"还需 12 天"）仍是中文。' +
+      '想翻译更多内容，就往 <code>i18n.js</code> 的 DICT 里加一行。</div></div>' +
+      '</div></div>');
+
+    /* ---- 文案 ---- */
+    h.push('<div class="card"><div class="card-hd"><h3>文案</h3><span class="hint">系统名与导航文字</span></div>' +
+      '<div class="card-bd">' +
+      '<div class="row2"><div class="field"><label>系统名称</label>' +
+      '<input id="cf-brand" type="text" value="' + U.esc(c.brand) + '"></div>' +
+      '<div class="field"><label>副标题</label>' +
+      '<input id="cf-sub" type="text" value="' + U.esc(c.brandSub) + '"></div></div>' +
+      '<div class="nav-edit">' +
+      Object.keys(c.nav).map(function (k) {
+        return '<div class="field"><label>' + k + '</label>' +
+          '<input class="cf-nav" data-key="' + k + '" type="text" value="' + U.esc(c.nav[k]) + '"></div>';
+      }).join('') +
+      '</div>' +
+      '</div></div>');
+
+    h.push('</div>');
+
+    /* ---- 练习提示 ---- */
+    h.push('<div class="card" style="margin-top:14px"><div class="card-hd"><h3>想练手？从这 6 件事开始</h3>' +
+      '<span class="hint">都是改一行就能看到效果</span></div><div class="card-bd tight">' +
+      '<table class="tbl"><thead><tr><th style="width:60px">难度</th><th>练什么</th><th>改哪里</th></tr></thead><tbody>' +
+      '<tr><td><span class="badge ok">★</span></td><td>把左上角名字改成自己的</td><td>本页「文案」里的系统名称，或 <code>config.js</code> 的 <code>DEF.brand</code></td></tr>' +
+      '<tr><td><span class="badge ok">★</span></td><td>换主色调（全班一眼能看出区别）</td><td>本页「外观」→ 主色调，或 <code>app.css</code> 的 <code>--primary</code></td></tr>' +
+      '<tr><td><span class="badge ok">★★</span></td><td>把卡片改成更紧凑 / 更松散</td><td>本页「布局」→ 内容密度，或 <code>app.css</code> 里 <code>body.compact</code> 那几行</td></tr>' +
+      '<tr><td><span class="badge warn">★★</span></td><td>加一条新线路 / 新广告位</td><td><code>data.js</code> 的 <code>ROUTES</code> 与 <code>SLOT_SEED</code>，照抄一条改名字和坐标</td></tr>' +
+      '<tr><td><span class="badge warn">★★★</span></td><td>让英文模式多翻译 10 个词</td><td><code>i18n.js</code> 的 <code>DICT</code>，一行一个 <code>‘中文’: ‘English’</code></td></tr>' +
+      '<tr><td><span class="badge danger">★★★★</span></td><td>改排期算法：优先同线路的点位</td><td><code>schedule.js</code> 的 <code>recommend()</code> 里 <code>sameRoute ? 6 : 0</code> 把它调大</td></tr>' +
+      '</tbody></table></div></div>');
+
+    return '<div id="cf-page">' + h.join('') + '</div>';
+  }
+
+  /* ---------- 交互 ---------- */
+  function mount() {
+    var view = document.getElementById('cf-page');
+    if (!view) return;
+
+    view.addEventListener('click', function (e) {
+      var sw = e.target.closest('[data-cfg][data-val]');
+      if (sw) {
+        var patch = {};
+        patch[sw.getAttribute('data-cfg')] = sw.getAttribute('data-val');
+        CFG.set(patch);
+        APP.render();            // 重新渲染，顺带刷新选中态与语言
+        return;
+      }
+      if (e.target.closest('#cf-reset')) {
+        if (!window.confirm('恢复默认外观和文案？（不会影响投放单数据）')) return;
+        CFG.reset();
+        APP.render();
+        APP.toast('已恢复默认配置', 'ok');
+      }
+    });
+
+    var color = document.getElementById('cf-color');
+    if (color) color.addEventListener('input', function () {
+      CFG.set({ primary: color.value });
+      APP.render();
+    });
+
+    var radius = document.getElementById('cf-radius');
+    if (radius) radius.addEventListener('input', function () {
+      document.getElementById('cf-radius-v').textContent = radius.value + ' px';
+      CFG.set({ radius: Number(radius.value) });
+    });
+
+    var font = document.getElementById('cf-font');
+    if (font) font.addEventListener('input', function () {
+      document.getElementById('cf-font-v').textContent = font.value + '%';
+      CFG.set({ fontScale: Number(font.value) / 100 });
+    });
+
+    var brand = document.getElementById('cf-brand');
+    if (brand) brand.addEventListener('input', function () {
+      CFG.set({ brand: brand.value.trim() || '广告投放管理' });
+    });
+
+    var sub = document.getElementById('cf-sub');
+    if (sub) sub.addEventListener('input', function () {
+      CFG.set({ brandSub: sub.value });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.cf-nav'), function (inp) {
+      inp.addEventListener('input', function () {
+        var patch = { nav: {} };
+        patch.nav[inp.getAttribute('data-key')] = inp.value;
+        CFG.set(patch);
+      });
+    });
+  }
+
+  return { view: view, mount: mount };
+})();
+/* ============================================================
+ *  app.js —— 路由、页面渲染、弹窗与全局交互
+ *  路由：#/dashboard  #/map  #/schedule  #/calendar  #/monitor  #/orders
+ * ============================================================ */
+window.APP = (function () {
+  /* 页面标题优先取自 content.js，改文案去那个文件 */
+  var TITLES = (window.CONTENT && CONTENT.titles) ? CONTENT.titles : {
+    dashboard: '数据概览', plan: '智能投放方案', map: '广告位地图', schedule: '智能排期',
+    calendar: '排期日历', monitor: '投放监控', orders: '投放单管理', custom: '自定义站点'
+  };
+  var current = 'dashboard';
+  var sched = null;          // 排期页当前查询状态
+  var orderFilter = 'all';
+
+  /* ---------------- 基础 ---------------- */
+  function parseHash() {
+    var h = location.hash.replace(/^#\/?/, '');
+    var parts = h.split('?');
+    var name = parts[0] || 'dashboard';
+    var query = {};
+    if (parts[1]) {
+      parts[1].split('&').forEach(function (kv) {
+        if (!kv) return;
+        var p = kv.split('=');
+        query[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || '');
+      });
+    }
+    return { name: TITLES[name] ? name : 'dashboard', query: query };
+  }
+
+  function go(hash) {
+    if (location.hash === hash) render();
+    else location.hash = hash;
+  }
+
+  function toast(msg, type) {
+    var root = document.getElementById('toast-root');
+    var el = document.createElement('div');
+    el.className = 'toast ' + (type || '');
+    el.innerHTML = '<span>' + (type === 'ok' ? '✓' : type === 'err' ? '!' : 'i') + '</span><span>' + U.esc(msg) + '</span>';
+    root.appendChild(el);
+    setTimeout(function () { el.style.opacity = '0'; el.style.transform = 'translateY(6px)'; }, 2600);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3000);
+  }
+
+  function statusBadge(s) {
+    var map = {
+      active: ['ok', '投放中'], pending: ['warn', '待上线'],
+      waiting: ['info', '排队中'], ended: ['gray', '已结束']
+    };
+    var m = map[s] || ['gray', s];
+    return '<span class="badge ' + m[0] + '"><span class="dot"></span>' + m[1] + '</span>';
+  }
+
+  /* ---------------- 渲染入口 ---------------- */
+  function render() {
+    var r = parseHash();
+    var prev = current;
+    if (current === 'monitor' && r.name !== 'monitor') MON.stop();
+    current = r.name;
+
+    var html = VIEWS[r.name](r.query);
+    var view = document.getElementById('view');
+    view.innerHTML = html;
+
+    document.getElementById('crumb').innerHTML = '<b>' + TITLES[r.name] + '</b>';
+    if (window.I18N) I18N.translate(document.getElementById('crumb'));
+
+    Array.prototype.forEach.call(document.querySelectorAll('#nav a, #mobile-nav a'), function (a) {
+      a.classList.toggle('on', a.getAttribute('data-route') === r.name);
+    });
+
+    var alerts = SCH.alerts().filter(function (a) { return a.level !== 'info'; }).length;
+    var num = document.getElementById('nav-alert-count');
+    if (alerts) { num.hidden = false; num.textContent = alerts; } else { num.hidden = true; }
+
+    var mnt = MOUNTS[r.name];
+    if (mnt) mnt(r.query);
+
+    /* 应用站点配置（导航文字 / 布局类名）并做界面翻译 */
+    if (window.CFG) CFG.apply();
+    if (window.I18N) I18N.translate(view);
+
+    if (prev !== r.name) window.scrollTo({ top: 0 });
+  }
+
+  /* ============================================================
+   *  数据概览
+   * ============================================================ */
+  function viewDashboard() {
+    var t = U.today();
+    var sums = DB.slots.map(function (s) { return SCH.slotSummary(s.id, t); });
+    var free = sums.filter(function (x) { return x.state === 'free'; }).length;
+    var busy = sums.length - free;
+
+    var waits = DB.slots.map(function (s) {
+      var ev = SCH.evaluate(s.id, t, U.addDays(t, 13));
+      return ev.ok && ev.earliest ? ev.earliest.waitDays : 99;
+    });
+    var avgWait = Math.round(waits.reduce(function (a, b) { return a + b; }, 0) / waits.length);
+
+    var releasing = DB.slots.map(function (s) {
+      var sum = SCH.slotSummary(s.id, t);
+      return { slot: s, sum: sum };
+    }).filter(function (x) { return x.sum.state !== 'free'; })
+      .sort(function (a, b) { return a.sum.releaseDate < b.sum.releaseDate ? -1 : 1; })
+      .slice(0, 6);
+
+    var alerts = SCH.alerts();
+
+    var html = [];
+    html.push('<div class="page-hd"><h2>数据概览</h2>' +
+      '<p>今天 ' + t + ' ' + U.weekdayCN(t) + ' · 共 ' + DB.slots.length + ' 个广告位纳入排期</p>' +
+      '<div class="sp"><button class="btn sm" data-go="#/map">查看地图</button>' +
+      '<button class="btn sm" data-go="#/plan">智能方案</button>' +
+      '<button class="btn sm primary" data-go="#/schedule">开始排期</button></div></div>');
+
+    html.push('<div class="grid g4" style="margin-bottom:14px">' +
+      kpiCard('广告位总数', DB.slots.length, '4 条线路覆盖', '▦', 'var(--primary)') +
+      kpiCard('当前空闲', free, '可立即投放', '✓', 'var(--ok)') +
+      kpiCard('占用 / 预定', busy, '含待上线档期', '◉', 'var(--warn)') +
+      kpiCard('即时投放平均等待', avgWait + ' 天', '按 14 天档期测算', '◷', 'var(--info)') +
+      '</div>');
+
+    html.push('<div class="grid g-2-1" style="margin-bottom:14px">' +
+      '<div class="card"><div class="card-hd"><h3>广告位分布</h3>' +
+      '<span class="hint">点击进入地图查看站点明细</span></div>' +
+      '<div class="card-bd"><div data-act="go-map" style="cursor:pointer">' + MAPV.embed() + '</div></div></div>');
+
+    html.push('<div class="card"><div class="card-hd"><h3>即将释放</h3>' +
+      '<span class="hint">占用结束后即可排期</span></div><div class="card-bd tight">');
+    if (!releasing.length) {
+      html.push('<div class="empty">全部广告位当前空闲</div>');
+    } else {
+      releasing.forEach(function (x) {
+        html.push('<div class="li-row"><div><div class="t">' + U.esc(x.slot.name) + '</div>' +
+          '<div class="d">' + U.esc(x.slot.type) + ' · ' + U.money(x.slot.price) + '/天</div></div>' +
+          '<div class="right"><div class="badge ' + (x.sum.state === 'reserved' ? 'warn' : 'danger') + '">' + x.sum.label + '</div>' +
+          '<div class="d">释放 ' + x.sum.releaseDate + '</div>' +
+          '<div class="d">还需 <b>' + Math.max(0, x.sum.waitDays) + '</b> 天</div></div></div>');
+      });
+    }
+    html.push('</div></div></div>');
+
+    html.push('<div class="card"><div class="card-hd"><h3>今日提醒</h3>' +
+      '<div class="sp"><span class="badge ' + (alerts.length ? 'warn' : 'ok') + '">' + alerts.length + ' 条</span>' +
+      '<button class="btn sm" data-go="#/monitor">进入监控</button></div></div>' +
+      '<div class="card-bd tight">');
+    if (!alerts.length) {
+      html.push('<div class="empty">暂无异常，排期运行正常</div>');
+    } else {
+      alerts.slice(0, 4).forEach(function (a) {
+        var cls = a.level === 'error' ? 'danger' : a.level === 'warn' ? 'warn' : 'info';
+        html.push('<div class="li-row"><div><div class="t"><span class="badge ' + cls + '">' + U.esc(a.title) + '</span></div>' +
+          '<div class="d">' + U.esc(a.text) + '</div></div></div>');
+      });
+    }
+    html.push('</div></div>');
+
+    return html.join('');
+  }
+
+  function kpiCard(label, val, sub, ico, color) {
+    return '<div class="card kpi"><div class="k-top"><span class="k-ico" style="color:' + color + '">' + ico + '</span>' + label + '</div>' +
+      '<div class="k-val">' + val + '</div><div class="k-sub">' + sub + '</div></div>';
+  }
+
+  /* ============================================================
+   *  智能排期
+   * ============================================================ */
+  var lastSchedQuery = '';
+
+  function ensureSched(query) {
+    if (!sched) sched = { slotId: 'S01', start: U.today(), end: U.addDays(U.today(), 14), ev: null, rec: null };
+    var key = query && query.slot ? [query.slot, query.start || '', query.days || ''].join('|') : '';
+    if (key && key !== lastSchedQuery && DB.slot(query.slot)) {
+      lastSchedQuery = key;
+      sched.slotId = query.slot;
+      if (query.start) sched.start = query.start;
+      if (query.days) sched.end = U.addDays(sched.start, Number(query.days) - 1);
+      sched.ev = SCH.evaluate(sched.slotId, sched.start, sched.end);
+      sched.rec = SCH.recommend(sched.slotId, sched.start, sched.end, { limit: 5 });
+    }
+  }
+
+  function viewSchedule(query) {
+    ensureSched(query);
+    var html = [];
+    html.push('<div class="page-hd"><h2>智能排期</h2>' +
+      '<p>广告位为独占资源：先查档期，再决定立即投放、等待释放或更换点位</p>' +
+      '<div class="sp"><button class="btn sm" data-go="#/calendar">看日历</button></div></div>');
+
+    html.push('<div class="card" style="margin-bottom:14px"><div class="card-bd">' +
+      '<div class="steps" style="margin-bottom:14px">' +
+      '<div class="st on"><span class="n">1</span>选择广告位</div><i class="line"></i>' +
+      '<div class="st ' + (sched.ev ? 'done' : 'on') + '"><span class="n">2</span>查看档期</div><i class="line"></i>' +
+      '<div class="st"><span class="n">3</span>填写投放信息</div><i class="line"></i>' +
+      '<div class="st"><span class="n">4</span>进入监控</div>' +
+      '</div>' +
+      schedForm() + '</div></div>');
+
+    html.push('<div id="sched-result">' + (sched.ev ? schedResult(sched.ev, sched.rec) : schedEmpty()) + '</div>');
+    return html.join('');
+  }
+
+  function schedForm() {
+    var slot = DB.slot(sched.slotId);
+    var routeSel = DB.routes.map(function (r) {
+      return '<option value="' + r.id + '"' + (slot && slot.routeId === r.id ? ' selected' : '') + '>' + U.esc(r.name) + '</option>';
+    }).join('');
+
+    var slotSel = DB.slots.map(function (s) {
+      return '<option value="' + s.id + '"' + (s.id === sched.slotId ? ' selected' : '') + '>' +
+        U.esc(s.name) + ' · ' + U.esc(s.type) + ' · ¥' + s.price + '/天</option>';
+    }).join('');
+
+    return '<div class="grid" style="grid-template-columns:1.2fr 1fr 1fr 1fr auto;align-items:end;gap:12px">' +
+      '<div class="field"><label>线路 / 广告位</label><div style="display:flex;gap:8px">' +
+      '<select id="sched-route" style="width:38%">' + routeSel + '</select>' +
+      '<select id="sched-slot" style="width:62%">' + slotSel + '</select></div></div>' +
+      '<div class="field"><label>投放开始</label><input type="date" id="sched-start" value="' + sched.start + '" /></div>' +
+      '<div class="field"><label>投放结束</label><input type="date" id="sched-end" value="' + sched.end + '" /></div>' +
+      '<div class="field"><label>快捷时长</label><div class="seg" id="sched-quick">' +
+      '<button data-days="7">7 天</button><button data-days="15">15 天</button><button data-days="30">30 天</button></div></div>' +
+      '<button class="btn primary" data-act="eval" style="height:36px">查询档期</button>' +
+      '</div>';
+  }
+
+  function schedEmpty() {
+    return '<div class="card"><div class="empty"><span class="big">◷</span>' +
+      '选择广告位与投放周期后点击「查询档期」<br/>系统会计算占用情况、释放日期与等待天数</div></div>';
+  }
+
+  function schedResult(ev, rec) {
+    if (!ev.ok) return '<div class="card"><div class="card-bd"><div class="note danger">' + U.esc(ev.reason) + '</div></div></div>';
+    var slot = DB.slot(ev.slotId);
+    var cls = ev.status === 'free' ? 'ok' : ev.status === 'partial' ? 'warn' : 'danger';
+    var html = [];
+
+    html.push('<div class="grid g-2-1">');
+
+    /* 左：结论 */
+    html.push('<div class="card"><div class="card-hd"><h3>' + U.esc(slot.name) + '</h3>' +
+      '<span class="hint">' + ev.start + ' → ' + ev.end + '（' + ev.totalDays + ' 天）</span>' +
+      '<div class="sp"><span class="badge ' + cls + '"><span class="dot"></span>' + ev.statusLabel + '</span></div></div>');
+
+    html.push('<div class="card-bd">');
+
+    /* 核心指标 */
+    var waitDays = ev.earliest ? ev.earliest.waitDays : null;
+    html.push('<div class="grid g3" style="gap:10px;margin-bottom:14px">' +
+      '<div style="background:#f8fafc;border-radius:10px;padding:11px">' +
+      '<div style="font-size:11.5px;color:#64748b">需要等待</div>' +
+      '<div style="font-size:22px;font-weight:650;color:' + (waitDays ? '#d97706' : '#0f9d58') + '">' +
+      (waitDays === null ? '—' : waitDays === 0 ? '0 天' : waitDays + ' 天') + '</div></div>' +
+      '<div style="background:#f8fafc;border-radius:10px;padding:11px">' +
+      '<div style="font-size:11.5px;color:#64748b">最早可开始</div>' +
+      '<div style="font-size:15px;font-weight:600;margin-top:6px">' + (ev.earliest ? ev.earliest.start : '一年内无空档') + '</div></div>' +
+      '<div style="background:#f8fafc;border-radius:10px;padding:11px">' +
+      '<div style="font-size:11.5px;color:#64748b">本次档期占用率</div>' +
+      '<div style="font-size:15px;font-weight:600;margin-top:6px">' + ev.coverage + '%（' + ev.busyDays + '/' + ev.totalDays + ' 天）</div></div>' +
+      '</div>');
+
+    /* 当前占用 */
+    if (ev.current.state === 'busy' || ev.current.state === 'reserved') {
+      html.push('<div class="note danger" style="margin-bottom:10px"><span class="ico">!</span><div>' +
+        '该广告位当前<b>' + ev.current.label + '</b>：' + U.esc(ev.current.order ? ev.current.order.adTitle : '') +
+        '（' + U.esc(ev.current.order ? ev.current.order.client : '') + '）<br/>' +
+        '占用至 <b>' + ev.current.until + '</b>，<b>' + ev.current.releaseDate + '</b> 起空闲，从现在算还需等待 <b>' +
+        ev.current.waitDays + ' 天</b>。' +
+        '</div></div>');
+    } else {
+      html.push('<div class="note ok" style="margin-bottom:10px"><span class="ico">✓</span><div>' +
+        '该广告位当前空闲，' + (ev.current.nextBooked ? '下一笔预定开始于 <b>' + ev.current.nextBooked + '</b>。' : '暂无后续预定。') +
+        '</div></div>');
+    }
+
+    /* 甘特 */
+    var from = ev.start, days = Math.max(60, ev.totalDays + 30);
+    var segs = SCH.gantt(ev.slotId, from, days);
+    html.push('<div class="gantt" id="sched-gantt">' + segs.map(function (g) {
+      var cls2 = g.type === 'busy' ? 'seg-busy' : 'seg-free';
+      var title = g.type === 'busy'
+        ? (g.order ? (g.order.adTitle + ' ' + g.start + '~' + g.end) : '占用 ' + g.start + '~' + g.end)
+        : '空闲 ' + g.start + '~' + g.end;
+      return '<div class="' + cls2 + '" style="left:' + g.left + '%;width:' + g.width + '%" title="' + U.esc(title) + '"></div>';
+    }).join('') + '</div>');
+    html.push('<div class="gantt-axis"><span>' + from + '</span><span>+' + Math.round(days / 2) + ' 天</span><span>' + U.addDays(from, days - 1) + '</span></div>');
+    html.push('<div class="legend" style="margin-top:8px">' +
+      '<span><i style="background:#fca5a5"></i>已被占用</span>' +
+      '<span><i style="background:#d1fae5"></i>空闲可投</span>' +
+      '<span>条形图覆盖未来 ' + days + ' 天</span></div>');
+
+    /* 冲突明细 */
+    if (ev.conflicts.length) {
+      html.push('<div style="margin-top:16px"><div style="font-size:12.5px;font-weight:600;margin-bottom:8px">冲突明细</div>');
+      html.push('<table class="tbl"><thead><tr><th>冲突区间</th><th>天数</th><th>占用方</th><th>广告主</th><th>释放日</th></tr></thead><tbody>');
+      ev.conflicts.forEach(function (c) {
+        html.push('<tr><td class="num">' + c.start + ' → ' + c.end + '</td>' +
+          '<td class="num">' + c.conflictDays + ' 天</td>' +
+          '<td>' + U.esc(c.order.adTitle) + '</td>' +
+          '<td>' + U.esc(c.order.client) + '</td>' +
+          '<td class="num">' + c.releaseDate + '</td></tr>');
+      });
+      html.push('</tbody></table></div>');
+    }
+
+    /* 操作 */
+    html.push('<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">');
+    if (ev.status === 'free') {
+      html.push('<button class="btn primary" data-act="order" data-slot="' + ev.slotId + '" data-start="' + ev.start + '" data-end="' + ev.end + '">立即投放这段档期</button>');
+    } else if (ev.earliest) {
+      html.push('<button class="btn primary" data-act="order" data-slot="' + ev.slotId + '" data-start="' + ev.earliest.start + '" data-end="' + ev.earliest.end + '">改到最早可用日（' + ev.earliest.start + '）</button>');
+      html.push('<button class="btn" data-act="order" data-slot="' + ev.slotId + '" data-start="' + ev.start + '" data-end="' + ev.end + '">坚持原档期，加入排队</button>');
+    }
+    html.push('<button class="btn" data-act="cal" data-slot="' + ev.slotId + '" data-start="' + ev.start + '">在日历中查看</button>');
+    html.push('</div>');
+
+    html.push('</div></div>');
+
+    /* 右：推荐替代 */
+    html.push('<div class="card"><div class="card-hd"><h3>替代方案</h3>' +
+      '<span class="hint">按等待天数排序</span></div><div class="card-bd tight">');
+    if (!rec || !rec.length) {
+      html.push('<div class="empty">暂无更优替代点位</div>');
+    } else {
+      rec.forEach(function (r) {
+        html.push('<div class="li-row"><div style="min-width:0">' +
+          '<div class="t">' + U.esc(r.slot.name) + (r.sameRoute ? ' <span class="badge primary">同线路</span>' : '') + '</div>' +
+          '<div class="d">' + U.esc(r.route ? r.route.name : '') + ' · ' + U.esc(r.slot.type) + ' · ¥' + r.slot.price + '/天</div>' +
+          '<div class="d">' + (r.waitDays === 0 ? '立即可投' : '等待 ' + r.waitDays + ' 天 · ' + r.firstStart + ' 起') + '</div>' +
+          '</div><div class="right">' +
+          '<div class="badge ' + (r.waitDays === 0 ? 'ok' : 'warn') + '">' + (r.waitDays === 0 ? '空闲' : '需等 ' + r.waitDays + ' 天') + '</div>' +
+          '<div style="margin-top:6px"><button class="btn sm" data-act="switch" data-slot="' + r.slot.id + '">选用</button></div>' +
+          '</div></div>');
+      });
+    }
+    html.push('</div></div>');
+
+    html.push('</div>');
+    return html.join('');
+  }
+
+  function mountSchedule(query) {
+    ensureSched(query);
+    var routeSel = document.getElementById('sched-route');
+    var slotSel = document.getElementById('sched-slot');
+    var startEl = document.getElementById('sched-start');
+    var endEl = document.getElementById('sched-end');
+
+    function doEval() {
+      sched.slotId = slotSel.value;
+      sched.start = startEl.value || U.today();
+      sched.end = endEl.value || U.addDays(sched.start, 14);
+      var ev = SCH.evaluate(sched.slotId, sched.start, sched.end);
+      sched.ev = ev;
+      sched.rec = ev.ok ? SCH.recommend(sched.slotId, sched.start, sched.end, { limit: 5 }) : [];
+      render();
+    }
+
+    if (routeSel) {
+      routeSel.addEventListener('change', function () {
+        var rid = routeSel.value;
+        var list = DB.slots.filter(function (s) { return s.routeId === rid; });
+        if (list.length) {
+          sched.slotId = list[0].id;
+          slotSel.innerHTML = DB.slots.map(function (s) {
+            return '<option value="' + s.id + '"' + (s.id === sched.slotId ? ' selected' : '') + '>' +
+              U.esc(s.name) + ' · ' + U.esc(s.type) + ' · ¥' + s.price + '/天</option>';
+          }).join('');
+          slotSel.value = sched.slotId;
+          doEval();
+        }
+      });
+    }
+    if (slotSel) {
+      slotSel.addEventListener('change', function () {
+        sched.slotId = slotSel.value;
+        var s = DB.slot(sched.slotId);
+        if (s) routeSel.value = s.routeId;
+        doEval();
+      });
+    }
+
+    document.querySelectorAll('#sched-quick button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = Number(b.getAttribute('data-days'));
+        var s = document.getElementById('sched-start').value || U.today();
+        document.getElementById('sched-end').value = U.addDays(s, d - 1);
+      });
+    });
+
+    var evalBtn = document.querySelector('[data-act="eval"]');
+    if (evalBtn && slotSel) evalBtn.addEventListener('click', doEval);
+  }
+
+  /* ============================================================
+   *  投放单管理
+   * ============================================================ */
+  function viewOrders() {
+    var kw = (orderKw || '').trim().toLowerCase();
+    var list = DB.orders.slice().sort(function (a, b) { return a.start < b.start ? 1 : -1; });
+    if (orderFilter !== 'all') list = list.filter(function (o) { return o.status === orderFilter; });
+    if (kw) {
+      list = list.filter(function (o) {
+        var s = DB.slot(o.slotId);
+        var hay = (o.adTitle + ' ' + o.client + ' ' + o.id + ' ' + (s ? s.name : '')).toLowerCase();
+        return hay.indexOf(kw) >= 0;
+      });
+    }
+
+    var counts = { all: DB.orders.length };
+    ['active', 'pending', 'waiting', 'ended'].forEach(function (k) {
+      counts[k] = DB.orders.filter(function (o) { return o.status === k; }).length;
+    });
+
+    var html = [];
+    html.push('<div class="page-hd"><h2>投放单管理</h2>' +
+      '<p>查看全部投放记录，支持续投、下架与改期</p><div class="sp">' +
+      '<input id="order-kw" class="btn" style="padding:6px 10px;min-width:200px" placeholder="搜索广告标题 / 广告主 / 编号" value="' + U.esc(orderKw || '') + '" />' +
+      '<button class="btn sm primary" data-act="new-order">＋ 新建投放</button></div></div>');
+
+    html.push('<div class="card"><div class="card-hd">' +
+      '<div class="seg" id="order-filter">' +
+      segBtn('all', '全部', counts.all) +
+      segBtn('active', '投放中', counts.active) +
+      segBtn('pending', '待上线', counts.pending) +
+      segBtn('waiting', '排队中', counts.waiting) +
+      segBtn('ended', '已结束', counts.ended) +
+      '</div><div class="sp"><span class="hint">共 ' + list.length + ' 条</span></div></div>');
+
+    html.push('<div class="card-bd" style="padding:0"><table class="tbl"><thead><tr>' +
+      '<th>编号</th><th>广告</th><th>广告位</th><th>档期</th><th>预算</th><th>状态</th><th style="text-align:right">操作</th>' +
+      '</tr></thead><tbody>');
+
+    if (!list.length) {
+      html.push('<tr><td colspan="7"><div class="empty"><span class="big">☰</span>没有符合条件的投放单</div></td></tr>');
+    }
+
+    list.forEach(function (o) {
+      var s = DB.slot(o.slotId);
+      var days = U.diffDays(o.start, o.end) + 1;
+      var extra = '';
+      if (o.status === 'waiting' && o.waitUntil) extra = '<div class="sub">预计可投 ' + o.waitUntil + '</div>';
+      html.push('<tr>' +
+        '<td class="num" style="color:#94a3b8">' + U.esc(o.id) + '</td>' +
+        '<td><div style="font-weight:500">' + U.esc(o.adTitle) + '</div><div class="sub">' + U.esc(o.client) + '</div></td>' +
+        '<td><div>' + U.esc(s ? s.name : o.slotId) + '</div><div class="sub">' + U.esc(s ? s.type : '') + '</div></td>' +
+        '<td class="num"><div>' + o.start + '</div><div class="sub">' + o.end + ' · ' + days + ' 天</div>' + extra + '</td>' +
+        '<td class="num">' + U.money(o.budget) + '</td>' +
+        '<td>' + statusBadge(o.status) + '</td>' +
+        '<td><div class="ops" style="justify-content:flex-end">' +
+        (o.status === 'ended'
+          ? '<button class="btn sm" data-oact="renew" data-id="' + o.id + '">续投</button>' +
+            '<button class="btn sm danger" data-oact="del" data-id="' + o.id + '">删除</button>'
+          : o.status === 'waiting'
+            ? '<button class="btn sm primary" data-oact="apply" data-id="' + o.id + '">按最早可用日改期</button>' +
+              '<button class="btn sm danger" data-oact="cancel" data-id="' + o.id + '">取消</button>'
+            : '<button class="btn sm" data-oact="renew" data-id="' + o.id + '">续投</button>' +
+              '<button class="btn sm" data-oact="cal" data-id="' + o.id + '">看档期</button>' +
+              '<button class="btn sm danger" data-oact="cancel" data-id="' + o.id + '">下架</button>') +
+        '</div></td></tr>');
+    });
+
+    html.push('</tbody></table></div></div>');
+    return html.join('');
+  }
+
+  function segBtn(key, label, n) {
+    return '<button data-filter="' + key + '" class="' + (orderFilter === key ? 'on' : '') + '">' + label +
+      ' <span style="opacity:.6">' + n + '</span></button>';
+  }
+
+  function mountOrders() {
+    var kwEl = document.getElementById('order-kw');
+    if (kwEl) {
+      kwEl.addEventListener('input', function () {
+        orderKw = kwEl.value;
+        var pos = kwEl.selectionStart;
+        render();
+        var el2 = document.getElementById('order-kw');
+        if (el2) { el2.focus(); el2.setSelectionRange(pos, pos); }
+      });
+    }
+    document.querySelectorAll('#order-filter button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        orderFilter = b.getAttribute('data-filter');
+        render();
+      });
+    });
+  }
+
+  /* ============================================================
+   *  新建投放弹窗
+   * ============================================================ */
+  function openOrder(prefill) {
+    var p = Object.assign({
+      slotId: sched ? sched.slotId : 'S01',
+      start: U.today(), end: U.addDays(U.today(), 14),
+      title: '', client: '', budget: null, days: 0
+    }, prefill || {});
+    if (p.days) p.end = U.addDays(p.start, p.days - 1);
+
+    var slotOpts = DB.slots.map(function (s) {
+      return '<option value="' + s.id + '"' + (s.id === p.slotId ? ' selected' : '') + '>' +
+        U.esc(s.name) + ' · ' + U.esc(s.type) + ' · ¥' + s.price + '/天</option>';
+    }).join('');
+
+    var root = document.getElementById('modal-root');
+    root.innerHTML =
+      '<div class="mask" id="mo-mask"><div class="modal">' +
+      '<div class="m-hd"><h3>新建投放</h3><button class="x" data-close="1">✕</button></div>' +
+      '<div class="m-bd">' +
+      '<div class="field"><label>广告标题</label><input id="mo-title" placeholder="例如：双十二家电促销" value="' + U.esc(p.title) + '" /></div>' +
+      '<div class="field"><label>广告主</label><input id="mo-client" placeholder="例如：苏宁易购" value="' + U.esc(p.client) + '" /></div>' +
+      '<div class="field"><label>广告位</label><select id="mo-slot">' + slotOpts + '</select></div>' +
+      '<div class="row2">' +
+      '<div class="field"><label>开始日期</label><input type="date" id="mo-start" value="' + p.start + '" /></div>' +
+      '<div class="field"><label>结束日期</label><input type="date" id="mo-end" value="' + p.end + '" /></div>' +
+      '</div>' +
+      '<div class="field"><label>预算（元）</label><input type="number" id="mo-budget" min="0" value="' + (p.budget || '') + '" placeholder="按单价 × 天数自动计算" /></div>' +
+      '<div id="mo-check"></div>' +
+      '<div id="mo-decision"></div>' +
+      '</div>' +
+      '<div class="m-ft">' +
+      '<button class="btn" data-close="1">取消</button>' +
+      '<button class="btn primary" id="mo-submit">提交投放</button>' +
+      '</div></div></div>';
+    if (window.I18N) I18N.translate(root);
+
+    function el(id) { return document.getElementById(id); }
+
+    function currentForm() {
+      return {
+        slotId: el('mo-slot').value,
+        start: el('mo-start').value,
+        end: el('mo-end').value,
+        title: el('mo-title').value.trim(),
+        client: el('mo-client').value.trim(),
+        budget: Number(el('mo-budget').value) || 0
+      };
+    }
+
+    function refreshCheck(autoBudget) {
+      var f = currentForm();
+      var s = DB.slot(f.slotId);
+      var days = U.diffDays(f.start, f.end) + 1;
+      var ev = SCH.evaluate(f.slotId, f.start, f.end);
+
+      if (autoBudget && s && days > 0) el('mo-budget').value = s.price * days;
+
+      var box = el('mo-check');
+      if (!ev.ok) {
+        box.innerHTML = '<div class="note danger">' + U.esc(ev.reason) + '</div>';
+        return;
+      }
+      if (ev.status === 'free') {
+        box.innerHTML = '<div class="note ok"><span class="ico">✓</span><div>档期可用：' + days + ' 天，' +
+          '预计费用 <b>' + U.money((s ? s.price : 0) * days) + '</b>。</div></div>';
+        el('mo-decision').innerHTML = '';
+      } else {
+        box.innerHTML = '<div class="note warn"><span class="ico">!</span><div>' +
+          '该档期有 <b>' + ev.busyDays + ' 天</b> 被占用，' +
+          (ev.earliest ? '最早可完整投放的日期为 <b>' + ev.earliest.start + '</b>，需等待 <b>' + ev.earliest.waitDays + ' 天</b>。' : '未来一年内无整段空档。') +
+          '</div></div>';
+        el('mo-decision').innerHTML = ev.earliest
+          ? '<div style="display:flex;gap:8px;margin-top:10px">' +
+            '<button class="btn" id="mo-to-earliest">改到最早可用日</button>' +
+            '<button class="btn primary" id="mo-queue">加入排队（等待 ' + ev.earliest.waitDays + ' 天）</button>' +
+            '</div>'
+          : '';
+        var be = document.getElementById('mo-to-earliest');
+        if (be) be.addEventListener('click', function () {
+          el('mo-start').value = ev.earliest.start;
+          el('mo-end').value = ev.earliest.end;
+          refreshCheck(true);
+        });
+        var bq = document.getElementById('mo-queue');
+        if (bq) bq.addEventListener('click', function () {
+          create({ waiting: true, waitUntil: ev.earliest.start });
+        });
+      }
+    }
+
+    function create(opt) {
+      var f = currentForm();
+      if (!f.title) { toast('请填写广告标题', 'err'); el('mo-title').focus(); return; }
+      if (!f.client) { toast('请填写广告主', 'err'); el('mo-client').focus(); return; }
+      if (U.diffDays(f.start, f.end) < 0) { toast('结束日期不能早于开始日期', 'err'); return; }
+
+      var days = U.diffDays(f.start, f.end) + 1;
+      var status = opt && opt.waiting ? 'waiting' : (f.start <= U.today() ? 'active' : 'pending');
+      var order = {
+        id: U.uid('O'),
+        slotId: f.slotId,
+        adTitle: f.title,
+        client: f.client,
+        start: f.start,
+        end: f.end,
+        budget: f.budget || (DB.slot(f.slotId).price * days),
+        status: status,
+        createdAt: U.today(),
+        waitUntil: opt && opt.waiting ? opt.waitUntil : null
+      };
+      DB.addOrder(order);
+
+      var s = DB.slot(f.slotId);
+      DB.log('info', '新建投放单 ' + order.id + '：' + s.name + '《' + f.title + '》' + f.start + '~' + f.end +
+        (status === 'waiting' ? '（排队中，预计 ' + order.waitUntil + ' 可投）' : ''));
+
+      closeModal();
+      toast(status === 'waiting' ? '已加入排队，预计 ' + order.waitUntil + ' 可投放' : '投放单已创建', 'ok');
+      go('#/monitor');
+    }
+
+    el('mo-submit').addEventListener('click', function () {
+      var f = currentForm();
+      var ev = SCH.evaluate(f.slotId, f.start, f.end);
+      if (!ev.ok) { toast(ev.reason, 'err'); return; }
+      if (ev.status !== 'free') {
+        var box = el('mo-decision');
+        if (!box.innerHTML) refreshCheck(false);
+        toast('该档期已被占用，请选择改期或排队', 'warn');
+        return;
+      }
+      create(null);
+    });
+
+    ['mo-slot', 'mo-start', 'mo-end'].forEach(function (id) {
+      var e2 = el(id);
+      if (e2) e2.addEventListener('change', function () { refreshCheck(true); });
+    });
+
+    refreshCheck(true);
+
+    Array.prototype.forEach.call(root.querySelectorAll('[data-close]'), function (b) {
+      b.addEventListener('click', closeModal);
+    });
+    el('mo-mask').addEventListener('click', function (e) {
+      if (e.target.id === 'mo-mask') closeModal();
+    });
+  }
+
+  function closeModal() {
+    document.getElementById('modal-root').innerHTML = '';
+  }
+
+  /* ============================================================
+   *  全局事件：导航 / 跳转 / 下单 / 切换点位
+   * ============================================================ */
+  function bindGlobal() {
+    document.getElementById('view').addEventListener('click', function (e) {
+      var t = e.target.closest('[data-go]');
+      if (t) { go(t.getAttribute('data-go')); return; }
+
+      var gm = e.target.closest('[data-act="go-map"]');
+      if (gm) { go('#/map'); return; }
+
+      var ob = e.target.closest('[data-act="order"]');
+      if (ob) {
+        openOrder({
+          slotId: ob.getAttribute('data-slot'),
+          start: ob.getAttribute('data-start'),
+          end: ob.getAttribute('data-end'),
+          days: 0
+        });
+        return;
+      }
+
+      var sw = e.target.closest('[data-act="switch"]');
+      if (sw) {
+        sched.slotId = sw.getAttribute('data-slot');
+        sched.ev = SCH.evaluate(sched.slotId, sched.start, sched.end);
+        sched.rec = SCH.recommend(sched.slotId, sched.start, sched.end, { limit: 5 });
+        render();
+        toast('已切换广告位，档期重新计算', 'ok');
+        return;
+      }
+
+      var cb = e.target.closest('[data-act="cal"]');
+      if (cb) {
+        CALV.setSlot(cb.getAttribute('data-slot'), cb.getAttribute('data-start'));
+        go('#/calendar');
+        return;
+      }
+
+      var nb = e.target.closest('[data-act="new-order"]');
+      if (nb) { openOrder(null); return; }
+
+      /* 投放单列表操作 */
+      var oa = e.target.closest('[data-oact]');
+      if (oa) {
+        var act = oa.getAttribute('data-oact');
+        var id = oa.getAttribute('data-id');
+        var o = DB.orders.find(function (x) { return x.id === id; });
+        if (!o) return;
+        if (act === 'renew') {
+          openOrder({ slotId: o.slotId, start: U.addDays(o.end, 1), days: U.diffDays(o.start, o.end) + 1, title: o.adTitle, client: o.client });
+        } else if (act === 'cancel') {
+          DB.patchOrder(id, { status: 'ended' });
+          DB.log('warn', '投放单 ' + id + ' 已下架');
+          toast('已下架', 'ok');
+          render();
+        } else if (act === 'del') {
+          DB.removeOrder(id);
+          DB.log('info', '删除投放单 ' + id);
+          toast('已删除', 'ok');
+          render();
+        } else if (act === 'cal') {
+          CALV.setSlot(o.slotId, o.start);
+          go('#/calendar');
+        } else if (act === 'apply') {
+          var ev2 = SCH.evaluate(o.slotId, o.start, o.end);
+          if (ev2.ok && ev2.earliest) {
+            DB.patchOrder(id, { start: ev2.earliest.start, end: ev2.earliest.end, status: ev2.earliest.start <= U.today() ? 'active' : 'pending', waitUntil: null });
+            DB.log('info', '排队单 ' + id + ' 已改期至 ' + ev2.earliest.start);
+            toast('已按最早可用日改期', 'ok');
+            render();
+          } else {
+            toast('暂无可用的完整空档', 'err');
+          }
+        }
+        return;
+      }
+    });
+  }
+
+  /* ============================================================
+   *  启动
+   * ============================================================ */
+  var orderKw = '';
+
+  var VIEWS = {
+    dashboard: viewDashboard,
+    plan: function () { return PLAN.view(); },
+    map: function () { return MAPV.view(); },
+    schedule: viewSchedule,
+    calendar: function () { return CALV.view(); },
+    monitor: function () { return MON.view(); },
+    orders: viewOrders,
+    custom: function () { return CUSTOM.view(); }
+  };
+
+  var MOUNTS = {
+    plan: function () { PLAN.mount(); },
+    map: function () { MAPV.mount(); },
+    schedule: mountSchedule,
+    calendar: function () { CALV.mount(); },
+    monitor: function () { MON.mount(); },
+    orders: mountOrders,
+    custom: function () { CUSTOM.mount(); }
+  };
+
+  function clock() {
+    var d = new Date();
+    var el = document.getElementById('clock');
+    if (el) el.textContent = U.fmt(d) + ' ' + U.pad(d.getHours()) + ':' + U.pad(d.getMinutes()) + ':' + U.pad(d.getSeconds());
+  }
+
+  function init() {
+    CFG.apply();          // 先套用站点配置（品牌名 / 主色 / 布局），避免首屏闪一下默认样式
+    bindGlobal();
+
+    /* 侧边导航直接绑定，避免个别浏览器/内嵌环境不触发 hashchange */
+    Array.prototype.forEach.call(document.querySelectorAll('#nav a, #mobile-nav a'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        go(a.getAttribute('href'));
+      });
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function () {
+      if (!window.confirm('将清空本机所有投放单并恢复演示数据，确定继续？')) return;
+      DB.reset();
+      toast('演示数据已重置', 'ok');
+      render();
+    });
+
+    document.getElementById('btn-new-order').addEventListener('click', function () { openOrder(null); });
+
+    window.addEventListener('hashchange', function () {
+      lastSchedQuery = '';   // 每次路由变化都允许 URL 参数重新生效
+      render();
+    });
+    if (!location.hash) location.hash = '#/dashboard';
+    render();
+    clock();
+    setInterval(clock, 1000);
+
+    if (DB.memoryOnly) {
+      document.getElementById('side-mode').textContent = '本地存储不可用（内存模式）';
+    }
+  }
+
+  return {
+    render: render, go: go, toast: toast, openOrder: openOrder, closeModal: closeModal,
+    init: init, get current() { return current; }
+  };
+})();
+
+document.addEventListener('DOMContentLoaded', function () { APP.init(); });
+
+/* 兜底：出现脚本异常时直接显示出来，方便排查而不是白屏 */
+window.addEventListener('error', function (e) {
+  var v = document.getElementById('view');
+  if (v && !v.innerHTML.trim()) {
+    v.innerHTML = '<div class="card"><div class="card-bd"><div class="note danger">' +
+      '页面脚本出错：' + String(e.message || e.error) + '</div></div></div>';
+  }
+  if (window.APP && APP.toast) {
+    try { APP.toast('操作出错：' + String(e.message || e.error), 'err'); } catch (ignore) {}
+  }
+});
+</script>
+</body>
+</html>

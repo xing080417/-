@@ -82,5 +82,31 @@
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/custom.js"></script>
   <script src="assets/js/app.js"></script>
+
+  <!-- ===== 装配自检：文件不全时给出提示，而不是白屏 ===== -->
+  <div id="boot-error" style="display:none;position:fixed;inset:0;z-index:99999;background:#f4f6fb;color:#0f172a;padding:48px 24px;overflow:auto;font:14px/1.8 'Microsoft YaHei',system-ui,sans-serif">
+    <div style="max-width:640px;margin:0 auto;background:#fff;border:1px solid #e6eaf2;border-radius:14px;padding:28px 32px;box-shadow:0 10px 30px -18px rgba(15,23,42,.3)">
+      <h2 style="margin:0 0 6px;font-size:20px">⚠️ 页面没有加载完整</h2>
+      <p style="margin:0 0 18px;color:#64748b">看起来你只拿到了 <code>index.html</code> 这一个文件，缺少同目录下的 <code>assets</code> 文件夹（样式和脚本都在里面）。</p>
+      <p style="margin:0 0 8px;font-weight:600">正确的是这三种方式之一：</p>
+      <ol style="margin:0 0 18px;padding-left:22px">
+        <li><b>下载整个仓库</b>：仓库页面 → 绿色 <b>Code</b> → <b>Download ZIP</b> → 解压 → 双击里面的 <code>index.html</code></li>
+        <li><b>用单文件版</b>：直接打开同目录下的 <code>demo.html</code>，它把一切都打包在里面，不需要其它文件</li>
+        <li><b>用 VS Code</b>：打开<b>整个文件夹</b>（不是单个文件），右键 <code>index.html</code> → Open with Live Server</li>
+      </ol>
+      <p style="margin:0;color:#64748b;font-size:13px">提示：直接在压缩包里双击 index.html、或只下载单个文件，都会出现白屏。</p>
+    </div>
+  </div>
+  <script>
+  (function () {
+    function check() {
+      if (window.APP) return;                       // 正常加载完成
+      var el = document.getElementById('boot-error');
+      if (el) el.style.display = 'block';
+    }
+    window.addEventListener('load', function () { setTimeout(check, 400); });
+    setTimeout(check, 4000);                        // 兜底：4 秒后仍没起来也提示
+  })();
+  </script>
 </body>
 </html>

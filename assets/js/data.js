@@ -120,6 +120,21 @@ window.DB = (function () {
     } catch (e) {
       memoryOnly = true;
     }
+    /* 如果挂了后端（api.js 注入），把整份状态同步到服务器 */
+    if (remote && remote.save) {
+      try { remote.save(state); } catch (e) {}
+    }
+  }
+
+  /* ---------- 远程同步挂载点（由 api.js 调用；file:// 打开时不会启用） ---------- */
+  var remote = null;
+  function useRemote(fns) { remote = fns || null; }
+  function replace(obj) {
+    if (!obj || !obj.slots || !obj.orders || !obj.routes) return false;
+    state = obj;
+    if (!state.logs) state.logs = [];
+    project();
+    return true;
   }
 
   state = load();
@@ -209,6 +224,7 @@ window.DB = (function () {
     get memoryOnly() { return memoryOnly; },
     slot: slot, route: route, ordersOf: ordersOf, activeOrders: activeOrders,
     stationPoint: stationPoint, addOrder: addOrder, patchOrder: patchOrder,
-    removeOrder: removeOrder, log: log, reset: reset, save: save, project: project
+    removeOrder: removeOrder, log: log, reset: reset, save: save, project: project,
+    useRemote: useRemote, replace: replace
   };
 })();

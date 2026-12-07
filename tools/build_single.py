@@ -10,7 +10,7 @@ W = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(W)
 
 CSS = ["app.css", "theme.css"]
-FILES = ["content.js", "config.js", "util.js", "data.js", "schedule.js", "map.js",
+FILES = ["content.js", "config.js", "util.js", "data.js", "api.js", "schedule.js", "map.js",
          "calendar.js", "monitor.js", "plan.js", "i18n.js", "custom.js", "app.js"]
 
 

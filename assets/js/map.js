@@ -40,9 +40,9 @@ window.MAPV = (function () {
     out.push('</defs>');
     out.push('<rect width="1000" height="640" fill="#fbfdff"/>');
     out.push('<rect width="1000" height="640" fill="url(#grid)"/>');
-    /* 太湖示意水域 */
-    out.push('<ellipse cx="120" cy="120" rx="150" ry="86" fill="url(#water)" opacity=".85"/>');
-    out.push('<text x="120" y="124" text-anchor="middle" font-size="12" fill="#93b4d8">太 湖</text>');
+    /* 黄浦江示意水带（上海市域内南北向贯穿） */
+    out.push('<path d="M 486 -30 C 520 110, 452 210, 492 320 C 528 420, 470 520, 512 690" fill="none" stroke="url(#water)" stroke-width="42" opacity=".5" stroke-linecap="round"/>');
+    out.push('<text x="524" y="252" font-size="12" fill="#93b4d8" transform="rotate(74 524 252)">黄 浦 江</text>');
 
     DB.routes.forEach(function (r) {
       var pts = r.points;
@@ -85,12 +85,12 @@ window.MAPV = (function () {
 
       /* 线路名标签 */
       var mid = pts[Math.floor(pts.length / 2)];
-      out.push('<text x="' + (mid.x + 14) + '" y="' + (mid.y - 14) + '" font-size="11" fill="' + r.color + '" font-weight="600" opacity=".9">' + U.esc(r.name.replace('湖州 ', '').replace('（示意）', '')) + '</text>');
+      out.push('<text x="' + (mid.x + 14) + '" y="' + (mid.y - 14) + '" font-size="11" fill="' + r.color + '" font-weight="600" opacity=".9">' + U.esc(r.name.replace('上海地铁 ', '').replace('（示意）', '')) + '</text>');
       out.push('</g>');
     });
 
     if (!compact) {
-      out.push('<g opacity=".6"><text x="980" y="618" text-anchor="end" font-size="10.5" fill="#94a3b8">示意图 · 站点坐标采用湖州市实际经纬度投影</text></g>');
+      out.push('<g opacity=".6"><text x="980" y="618" text-anchor="end" font-size="10.5" fill="#94a3b8">示意图 · 站点坐标采用上海市实际经纬度投影</text></g>');
     }
     out.push('</svg>');
     return out.join('');

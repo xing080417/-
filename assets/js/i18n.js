@@ -99,9 +99,11 @@ window.I18N = (function () {
     '金额': 'Amount',
 
     /* 广告位类型 */
-    '站台灯箱': 'Lightbox',
-    '候车亭': 'Shelter',
-    '车身广告': 'Bus wrap',
+    '站厅灯箱': 'Hall lightbox',
+    '通道贴': 'Corridor sticker',
+    '包柱': 'Column wrap',
+    '车厢看板': 'In-car panel',
+    '屏蔽门贴': 'Platform door sticker',
     '电子屏': 'LED screen',
 
     /* 空状态与提示 */

@@ -4,85 +4,88 @@
  *  默认写入 localStorage；若不可用则退化为内存，保证 demo 不崩
  * ============================================================ */
 window.DB = (function () {
-  var KEY = 'adp_db_v4';
+  var KEY = 'adp_db_v5';   /* 版本号，改了初始数据就递增，避免浏览器旧缓存把旧数据读回来 */
 
-  /* ---------- 站点真实坐标（湖州） ---------- */
+  /* ---------- 站点真实坐标（上海地铁，实际经纬度） ---------- */
   var ROUTES = [
     {
-      id: 'L12', name: '湖州 12 路', type: 'bus', color: '#2563eb',
-      ridership: 18200, audience: '通勤族 / 学生',
+      id: 'M1', name: '上海地铁 1 号线', type: 'metro', color: '#e11d48',
+      ridership: 92000, audience: '通勤族 / 学生',
       stations: [
-        { name: '湖州火车站', lat: 30.8620, lng: 120.0370 },
-        { name: '浙北大厦', lat: 30.8890, lng: 120.0820 },
-        { name: '人民广场', lat: 30.8950, lng: 120.0910 },
-        { name: '湖州学院', lat: 30.9060, lng: 120.1250 },
-        { name: '东部新城万达', lat: 30.9160, lng: 120.1390 }
+        { name: '上海火车站', lat: 31.2497, lng: 121.4550 },
+        { name: '人民广场', lat: 31.2380, lng: 121.4750 },
+        { name: '陕西南路', lat: 31.2160, lng: 121.4580 },
+        { name: '徐家汇', lat: 31.1950, lng: 121.4360 },
+        { name: '上海南站', lat: 31.1540, lng: 121.4300 }
       ]
     },
     {
-      id: 'L3', name: '湖州 3 路', type: 'bus', color: '#0d9488',
-      ridership: 12300, audience: '社区居民',
+      id: 'M2', name: '上海地铁 2 号线', type: 'metro', color: '#16a34a',
+      ridership: 105000, audience: '商务客流 / 游客',
       stations: [
-        { name: '汽车总站', lat: 30.8720, lng: 120.0640 },
-        { name: '人民广场', lat: 30.8950, lng: 120.0910 },
-        { name: '市图书馆', lat: 30.8990, lng: 120.1080 },
-        { name: '湖州学院', lat: 30.9060, lng: 120.1250 }
+        { name: '虹桥火车站', lat: 31.1940, lng: 121.3200 },
+        { name: '静安寺', lat: 31.2240, lng: 121.4450 },
+        { name: '南京东路', lat: 31.2390, lng: 121.4840 },
+        { name: '陆家嘴', lat: 31.2400, lng: 121.4990 },
+        { name: '世纪大道', lat: 31.2340, lng: 121.5300 }
       ]
     },
     {
-      id: 'L29', name: '湖州 29 路', type: 'bus', color: '#d97706',
-      ridership: 9600, audience: '游客 / 家庭',
+      id: 'M10', name: '上海地铁 10 号线', type: 'metro', color: '#7c3aed',
+      ridership: 68000, audience: '学生 / 文旅客流',
       stations: [
-        { name: '太湖度假区', lat: 30.9330, lng: 120.0590 },
-        { name: '太湖路', lat: 30.9120, lng: 120.0750 },
-        { name: '浙北大厦', lat: 30.8890, lng: 120.0820 },
-        { name: '人民广场', lat: 30.8950, lng: 120.0910 }
+        { name: '交通大学', lat: 31.2000, lng: 121.4330 },
+        { name: '新天地', lat: 31.2190, lng: 121.4750 },
+        { name: '豫园', lat: 31.2270, lng: 121.4920 },
+        { name: '海伦路', lat: 31.2570, lng: 121.4890 },
+        { name: '五角场', lat: 31.2990, lng: 121.5150 }
       ]
     },
     {
-      id: 'M1', name: '轨道交通 1 号线（示意）', type: 'metro', color: '#7c3aed',
-      ridership: 26400, audience: '全龄段',
+      id: 'M11', name: '上海地铁 11 号线', type: 'metro', color: '#d97706',
+      ridership: 71000, audience: '通勤 / 亲子',
       stations: [
-        { name: '湖州站', lat: 30.8620, lng: 120.0370 },
-        { name: '银泰城', lat: 30.8900, lng: 120.0960 },
-        { name: '市民中心', lat: 30.9000, lng: 120.1050 },
-        { name: '奥体中心', lat: 30.9250, lng: 120.1180 }
+        { name: '迪士尼', lat: 31.1440, lng: 121.6600 },
+        { name: '龙华', lat: 31.1800, lng: 121.4510 },
+        { name: '徐家汇', lat: 31.1950, lng: 121.4360 },
+        { name: '曹杨路', lat: 31.2430, lng: 121.4090 },
+        { name: '嘉定新城', lat: 31.3800, lng: 121.2500 }
       ]
     }
   ];
 
   /* ---------- 广告位 ---------- */
   var SLOT_SEED = [
-    { id: 'S01', name: '火车站·站台灯箱 A', station: '湖州火车站', routeId: 'L12', type: '站台灯箱', price: 180, size: '3.0m × 1.5m', daily: 8000 },
-    { id: 'S02', name: '火车站·候车亭 B', station: '湖州火车站', routeId: 'L12', type: '候车亭', price: 220, size: '2.4m × 1.8m', daily: 7200 },
-    { id: 'S03', name: '浙北大厦·车身广告', station: '浙北大厦', routeId: 'L12', type: '车身广告', price: 320, size: '整车包覆', daily: 15000 },
-    { id: 'S04', name: '人民广场·站台灯箱', station: '人民广场', routeId: 'L12', type: '站台灯箱', price: 260, size: '3.0m × 1.5m', daily: 12600 },
-    { id: 'S05', name: '人民广场·电子屏', station: '人民广场', routeId: 'L12', type: '电子屏', price: 400, size: '1920×1080', daily: 21000 },
-    { id: 'S06', name: '湖州学院·候车亭', station: '湖州学院', routeId: 'L12', type: '候车亭', price: 150, size: '2.4m × 1.8m', daily: 9000 },
-    { id: 'S07', name: '万达广场·车身广告', station: '东部新城万达', routeId: 'L12', type: '车身广告', price: 300, size: '整车包覆', daily: 16800 },
-    { id: 'S08', name: '汽车总站·灯箱', station: '汽车总站', routeId: 'L3', type: '站台灯箱', price: 200, size: '3.0m × 1.5m', daily: 8600 },
-    { id: 'S09', name: '市图书馆·候车亭', station: '市图书馆', routeId: 'L3', type: '候车亭', price: 160, size: '2.4m × 1.8m', daily: 5400 },
-    { id: 'S10', name: '湖州学院·站台灯箱', station: '湖州学院', routeId: 'L3', type: '站台灯箱', price: 170, size: '3.0m × 1.5m', daily: 7700 },
-    { id: 'S11', name: '太湖路·车身广告', station: '太湖路', routeId: 'L29', type: '车身广告', price: 280, size: '整车包覆', daily: 10200 },
-    { id: 'S12', name: '奥体中心·电子屏', station: '奥体中心', routeId: 'M1', type: '电子屏', price: 450, size: '2560×1440', daily: 24000 }
+    { id: 'S01', name: '上海火车站·站厅灯箱 A', station: '上海火车站', routeId: 'M1', type: '站厅灯箱', price: 180, size: '3.0m × 1.5m', daily: 16000 },
+    { id: 'S02', name: '上海火车站·通道贴 B', station: '上海火车站', routeId: 'M1', type: '通道贴', price: 220, size: '2.4m × 1.8m', daily: 14000 },
+    { id: 'S03', name: '人民广场·包柱广告', station: '人民广场', routeId: 'M1', type: '包柱', price: 320, size: '直径1.2m × 2.8m', daily: 26000 },
+    { id: 'S04', name: '人民广场·站厅灯箱', station: '人民广场', routeId: 'M1', type: '站厅灯箱', price: 260, size: '3.0m × 1.5m', daily: 24000 },
+    { id: 'S05', name: '人民广场·LED 大屏', station: '人民广场', routeId: 'M1', type: '电子屏', price: 400, size: '1920×1080', daily: 38000 },
+    { id: 'S06', name: '徐家汇·通道贴', station: '徐家汇', routeId: 'M1', type: '通道贴', price: 150, size: '2.4m × 1.8m', daily: 20000 },
+    { id: 'S07', name: '陆家嘴·包柱广告', station: '陆家嘴', routeId: 'M2', type: '包柱', price: 300, size: '直径1.2m × 2.8m', daily: 30000 },
+    { id: 'S08', name: '南京东路·站厅灯箱', station: '南京东路', routeId: 'M2', type: '站厅灯箱', price: 200, size: '3.0m × 1.5m', daily: 22000 },
+    { id: 'S09', name: '静安寺·车厢看板', station: '静安寺', routeId: 'M2', type: '车厢看板', price: 160, size: '60cm × 90cm', daily: 18000 },
+    { id: 'S10', name: '五角场·通道贴', station: '五角场', routeId: 'M10', type: '通道贴', price: 170, size: '2.4m × 1.8m', daily: 17000 },
+    { id: 'S11', name: '豫园·站厅灯箱', station: '豫园', routeId: 'M10', type: '站厅灯箱', price: 280, size: '3.0m × 1.5m', daily: 21000 },
+    { id: 'S12', name: '迪士尼·LED 大屏', station: '迪士尼', routeId: 'M11', type: '电子屏', price: 450, size: '2560×1440', daily: 34000 }
   ];
 
   /* ---------- 初始投放单（相对今天生成，任何时候打开都有"正在占用"的效果） ---------- */
   function seedOrders() {
     var t = U.today();
     return [
-      { id: 'O1001', slotId: 'S01', adTitle: '双十一家电狂欢节', client: '苏宁易购', start: U.addDays(t, -14), end: U.addDays(t, 11), budget: 12000, status: 'active', createdAt: U.addDays(t, -20) },
-      { id: 'O1002', slotId: 'S03', adTitle: '新能源汽车试驾季', client: '比亚迪湖州店', start: U.addDays(t, -9), end: U.addDays(t, 6), budget: 18000, status: 'active', createdAt: U.addDays(t, -15) },
-      { id: 'O1003', slotId: 'S04', adTitle: '秋冬新品奶茶', client: '茶百道', start: U.addDays(t, -25), end: U.addDays(t, 1), budget: 8600, status: 'active', createdAt: U.addDays(t, -28) },
-      { id: 'O1004', slotId: 'S05', adTitle: '湖州马拉松报名', client: '市体育局', start: U.addDays(t, -6), end: U.addDays(t, 30), budget: 26000, status: 'active', createdAt: U.addDays(t, -10) },
-      { id: 'O1005', slotId: 'S07', adTitle: '跨年购房节', client: '湖州新城地产', start: U.addDays(t, 5), end: U.addDays(t, 35), budget: 32000, status: 'pending', createdAt: U.addDays(t, -3) },
-      { id: 'O1006', slotId: 'S09', adTitle: '开学季图书满减', client: '新华书店', start: U.addDays(t, -30), end: U.addDays(t, -2), budget: 5200, status: 'active', createdAt: U.addDays(t, -35) },
-      { id: 'O1007', slotId: 'S11', adTitle: '太湖湾温泉度假', client: '太湖湾度假区', start: U.addDays(t, -12), end: U.addDays(t, 45), budget: 28000, status: 'active', createdAt: U.addDays(t, -16) },
-      { id: 'O1008', slotId: 'S12', adTitle: '湖州车展', client: '湖州国际会展', start: U.addDays(t, 8), end: U.addDays(t, 22), budget: 21000, status: 'pending', createdAt: U.addDays(t, -1) },
-      { id: 'O1009', slotId: 'S02', adTitle: '中秋月饼礼盒', client: '五芳斋', start: U.addDays(t, -60), end: U.addDays(t, -30), budget: 4800, status: 'ended', createdAt: U.addDays(t, -65) },
-      { id: 'O1010', slotId: 'S01', adTitle: '国庆黄金周旅游', client: '中青旅', start: U.addDays(t, -70), end: U.addDays(t, -40), budget: 9800, status: 'ended', createdAt: U.addDays(t, -75) },
+      { id: 'O1001', slotId: 'S01', adTitle: '双十一家电狂欢节', client: '京东电器', start: U.addDays(t, -14), end: U.addDays(t, 11), budget: 12000, status: 'active', createdAt: U.addDays(t, -20) },
+      { id: 'O1002', slotId: 'S03', adTitle: '新能源汽车试驾季', client: '蔚来上海体验中心', start: U.addDays(t, -9), end: U.addDays(t, 6), budget: 18000, status: 'active', createdAt: U.addDays(t, -15) },
+      { id: 'O1003', slotId: 'S04', adTitle: '秋冬新品奶茶', client: '沪上阿姨', start: U.addDays(t, -25), end: U.addDays(t, 1), budget: 8600, status: 'active', createdAt: U.addDays(t, -28) },
+      { id: 'O1004', slotId: 'S05', adTitle: '上海马拉松报名', client: '市体育局', start: U.addDays(t, -6), end: U.addDays(t, 30), budget: 26000, status: 'active', createdAt: U.addDays(t, -10) },
+      { id: 'O1005', slotId: 'S07', adTitle: '跨年购房节', client: '陆家嘴集团', start: U.addDays(t, 5), end: U.addDays(t, 35), budget: 32000, status: 'pending', createdAt: U.addDays(t, -3) },
+      { id: 'O1006', slotId: 'S09', adTitle: '开学季图书满减', client: '上海图书公司', start: U.addDays(t, -30), end: U.addDays(t, -2), budget: 5200, status: 'active', createdAt: U.addDays(t, -35) },
+      { id: 'O1007', slotId: 'S12', adTitle: '迪士尼冬季亲子套票', client: '上海迪士尼度假区', start: U.addDays(t, -12), end: U.addDays(t, 45), budget: 28000, status: 'active', createdAt: U.addDays(t, -16) },
+      { id: 'O1008', slotId: 'S11', adTitle: '上海国际车展', client: '国家会展中心', start: U.addDays(t, 8), end: U.addDays(t, 22), budget: 21000, status: 'pending', createdAt: U.addDays(t, -1) },
+      { id: 'O1009', slotId: 'S02', adTitle: '中秋月饼礼盒', client: '杏花楼', start: U.addDays(t, -60), end: U.addDays(t, -30), budget: 4800, status: 'ended', createdAt: U.addDays(t, -65) },
+      { id: 'O1010', slotId: 'S01', adTitle: '国庆黄金周旅游', client: '中青旅上海分社', start: U.addDays(t, -70), end: U.addDays(t, -40), budget: 9800, status: 'ended', createdAt: U.addDays(t, -75) },
       { id: 'O1011', slotId: 'S08', adTitle: '医保政策宣传', client: '市医保局', start: U.addDays(t, -5), end: U.addDays(t, 25), budget: 15000, status: 'active', createdAt: U.addDays(t, -8) },
-      { id: 'O1012', slotId: 'S06', adTitle: '校园音乐节', client: '湖州学院学生会', start: U.addDays(t, 3), end: U.addDays(t, 12), budget: 3600, status: 'pending', createdAt: U.addDays(t, -2) }
+      { id: 'O1012', slotId: 'S10', adTitle: '校园音乐节', client: '复旦大学学生会', start: U.addDays(t, 3), end: U.addDays(t, 12), budget: 3600, status: 'pending', createdAt: U.addDays(t, -2) }
     ];
   }
 

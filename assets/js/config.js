@@ -20,7 +20,7 @@ window.CFG = (function () {
   var C = window.CONTENT || {};
   var DEF = {
     brand: C.brand || '广告投放管理',                    // 取自 content.js
-    brandSub: C.brandSub || '湖州 · 公交 / 轨道',         // 取自 content.js
+    brandSub: C.brandSub || '上海 · 地铁 / 公交',         // 取自 content.js
     lang: 'zh',                     // zh 中文 / en 英文（界面框架）
     primary: '',                    // 空 = 跟随 theme.css 的 --primary
     radius: 0,                      // 0 = 跟随 theme.css 的 --radius

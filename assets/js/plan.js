@@ -17,28 +17,28 @@ window.PLAN = (function () {
   var INDUSTRY = {
     '教育培训': { boost: 0.20, label: '学生 / 家长',
       words: ['学生', '学校', '大学', '学院', '培训', '招生', '考试', '课程', '留学', '考研', '开学'],
-      stations: ['湖州学院', '市图书馆'], routes: ['L12', 'L3'] },
+      stations: ['交通大学', '五角场'], routes: ['M10', 'M1'] },
     '餐饮美食': { boost: 0.18, label: '商圈客流',
       words: ['奶茶', '咖啡', '火锅', '餐饮', '美食', '烘焙', '小吃', '外卖', '新店', '开业'],
-      stations: ['人民广场', '浙北大厦', '东部新城万达', '银泰城'], routes: ['L12', 'L29'] },
+      stations: ['人民广场', '南京东路', '新天地', '徐家汇'], routes: ['M1', 'M2'] },
     '汽车出行': { boost: 0.18, label: '购车人群',
       words: ['汽车', '试驾', '4S', '新能源', '电动', '车展', '出行'],
-      stations: ['汽车总站', '湖州火车站'], routes: ['L3', 'M1'] },
+      stations: ['上海火车站', '虹桥火车站'], routes: ['M1', 'M2'] },
     '数码家电': { boost: 0.15, label: '家庭采购',
       words: ['家电', '数码', '手机', '电脑', '空调', '冰箱', '电器', '双十一'],
-      stations: ['浙北大厦', '人民广场', '银泰城'], routes: ['L12', 'M1'] },
+      stations: ['人民广场', '徐家汇', '南京东路'], routes: ['M1', 'M2'] },
     '房产家居': { boost: 0.15, label: '改善型家庭',
       words: ['楼盘', '房产', '住宅', '家居', '装修', '建材', '购房'],
-      stations: ['东部新城万达', '市民中心', '奥体中心'], routes: ['L12', 'M1'] },
+      stations: ['陆家嘴', '世纪大道', '嘉定新城'], routes: ['M2', 'M11'] },
     '文旅酒店': { boost: 0.20, label: '游客 / 家庭',
-      words: ['旅游', '景区', '酒店', '度假', '温泉', '民宿', '太湖', '亲子'],
-      stations: ['太湖度假区', '太湖路', '湖州火车站'], routes: ['L29', 'L12'] },
+      words: ['旅游', '景区', '酒店', '度假', '乐园', '亲子', '迪士尼', '外滩'],
+      stations: ['迪士尼', '豫园', '陆家嘴'], routes: ['M11', 'M10'] },
     '医疗健康': { boost: 0.15, label: '社区居民',
       words: ['医院', '体检', '口腔', '药店', '健康', '医保', '诊所', '养老'],
-      stations: ['市图书馆', '市民中心', '人民广场'], routes: ['L3', 'M1'] },
+      stations: ['陕西南路', '上海南站', '静安寺'], routes: ['M1', 'M2'] },
     '本地生活': { boost: 0.12, label: '周边家庭',
       words: ['超市', '商场', '促销', '团购', '洗衣', '维修', '便民'],
-      stations: ['人民广场', '浙北大厦', '东部新城万达'], routes: ['L12', 'L29'] }
+      stations: ['人民广场', '五角场', '新天地'], routes: ['M1', 'M10'] }
   };
 
   var STRATEGIES = {
@@ -53,7 +53,7 @@ window.PLAN = (function () {
 
   function defaults() {
     return {
-      theme: '湖州学院 2027 年招生宣传',
+      theme: '复旦大学 2027 年招生宣传',
       industry: '教育培训',
       budget: 50000,
       start: U.addDays(U.today(), 3),
@@ -110,8 +110,10 @@ window.PLAN = (function () {
       });
 
       var typeReason = s.type === '电子屏' ? '动态屏，可播视频素材'
-        : s.type === '车身广告' ? '流动性强，覆盖沿线全段'
-        : s.type === '站台灯箱' ? '停留时间长，曝光充分'
+        : s.type === '包柱' ? '360° 环绕，站厅视觉中心'
+        : s.type === '通道贴' ? '通道必经，触达率高'
+        : s.type === '车厢看板' ? '车厢密闭空间，停留时间长'
+        : s.type === '站厅灯箱' ? '停留时间长，曝光充分'
         : '近距离触达，性价比高';
       reasons.push(typeReason);
 
@@ -305,12 +307,12 @@ window.PLAN = (function () {
       '<div class="card"><div class="card-hd"><h3>投放需求</h3>' +
       '<span class="hint">改任意一项即时重算</span></div><div class="card-bd">' +
       '<div class="field"><label>投放主题 / 品牌</label>' +
-      '<input id="pl-theme" type="text" value="' + U.esc(f.theme) + '" placeholder="例：湖州学院 2027 年招生宣传">' +
+      '<input id="pl-theme" type="text" value="' + U.esc(f.theme) + '" placeholder="例：复旦大学 2027 年招生宣传">' +
       '</div>' +
       '<div class="chips" style="margin:8px 0 14px">' +
-      '<span class="chip" data-ex="湖州学院 2027 年招生宣传|教育培训">招生季</span>' +
+      '<span class="chip" data-ex="复旦大学 2027 年招生宣传|教育培训">招生季</span>' +
       '<span class="chip" data-ex="茶百道新华路新店开业|餐饮美食">奶茶新店</span>' +
-      '<span class="chip" data-ex="太湖湾温泉冬季亲子游|文旅酒店">温泉度假</span>' +
+      '<span class="chip" data-ex="迪士尼冬季亲子游|文旅酒店">亲子乐园</span>' +
       '</div>' +
       '<div class="row2">' +
       '<div class="field"><label>行业品类</label><select id="pl-industry">' +
